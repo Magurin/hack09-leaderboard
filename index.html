@@ -103,7 +103,7 @@
       <li><strong>D</strong> — не хватает обязательного артефакта: релиза с model.gguf или завершённого Kaggle-ноутбука.</li>
     </ul>
     <p>Ноутбук /6 — экспертная оценка пункта ТЗ «Kaggle-ноутбук воспроизводит модель из образа». «SHA ✔» значит, что SHA-256 модели в логе Kaggle совпадает с файлом в релизе.</p>
-    <p>Форки без своих решений: <span id="empty"></span>. Не разобраны: hereismycodername/vom.it, ab1lmns/kaggle. Не решения или черновики: DaniellaDance/AI-PGU, aidarpavl/ai-tutor.</p>
+    <p>Форки без своих решений: <span id="empty"></span>. Не разобран: hereismycodername/vom.it. Не решения или черновики: DaniellaDance/AI-PGU, aidarpavl/ai-tutor.</p>
   </footer>
 </main>
 <script>
@@ -309,6 +309,10 @@ window.TEAMS = [
     ft: "Нет: взяты веса End Chain", data: "—", unseen: "Модель",
     out: "JSON по схеме", tok: null, time: 3.75, timeNote: "", judge: "—",
     nb: 0, nbNote: "Ноутбук только скачивает чужую модель", release: "Чужой GGUF", note: "Авторы это признают" },
+  { team: "ab1lmns", repo: "ab1lmns/kaggle", group: "B", src: "repo",
+    ft: "Полный SFT, 2 эпохи (2×T4)", data: "≈8,2 тыс. записей синтетики на 100 новых тем", unseen: "Модель + анализатор типа ошибки",
+    out: "JSON по грамматике", tok: null, time: 2.91, timeNote: "p95 4,06 с (Mac arm64)", judge: "—",
+    nb: 3, nbNote: "Публичная версия ноутбука — Quick Save, Output пуст", release: "v2.0 · Q8_0 · 774 МиБ", note: "Код определяет тип ошибки (≈20 кодов), проверка «полярности» диагноза" },
 ];
 window.EMPTY = ["temirhan-blip (копия шаблона)", "kreon01", "Ganiend", "7kabyken", "Zixie17", "ersik2008"];
 window.UPDATED = "10.12.2026, 23:59 (Астана)";
