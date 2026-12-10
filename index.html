@@ -8,17 +8,18 @@
 <style>
   :root {
     --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --line: #e4e4df;
-    --accent: #2f5fd0; --own: #eef3ff; --A: #1f7a4d; --B: #2f5fd0; --C: #8a6d1f; --D: #a03a3a;
+    --accent: #2f5fd0; --own: #eef3ff; --warn: #a05a00; --A: #1f7a4d; --B: #2f5fd0; --C: #8a6d1f; --D: #a03a3a;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #141413; --surface: #1d1d1b; --text: #ecece8; --muted: #9a9a93; --line: #2f2f2c;
-      --accent: #7fa2ff; --own: #1e2740; --A: #5fc493; --B: #7fa2ff; --C: #d9b65c; --D: #e07f7f; }
+      --accent: #7fa2ff; --own: #1e2740; --warn: #e0a050; --A: #5fc493; --B: #7fa2ff; --C: #d9b65c; --D: #e07f7f; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text);
     font: 15px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-  main { max-width: 1280px; margin: 0 auto; padding: 32px 20px 64px; }
+  main { max-width: 1320px; margin: 0 auto; padding: 32px 20px 64px; }
   h1 { font-size: 26px; line-height: 1.25; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 17px; margin: 28px 0 8px; }
   .sub { color: var(--muted); margin: 0 0 20px; }
   .notice { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--C);
     border-radius: 8px; padding: 12px 16px; margin: 0 0 20px; font-size: 14px; }
@@ -28,12 +29,14 @@
     padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; }
   .chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
   .chip:focus-visible, th button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sep { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
   .legend { color: var(--muted); font-size: 13px; margin-left: auto; }
   .wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
-  table { border-collapse: collapse; width: 100%; min-width: 1100px; font-size: 13.5px; }
+  table { border-collapse: collapse; width: 100%; min-width: 1150px; font-size: 13.5px; }
   th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-  th { position: sticky; top: 0; background: var(--surface); font-size: 12px; font-weight: 600; color: var(--muted);
-    text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; }
+  th { position: sticky; top: 0; background: var(--surface); font-size: 11.5px; font-weight: 600; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.03em; vertical-align: bottom; }
+  th small { display: block; text-transform: none; letter-spacing: 0; font-weight: 400; }
   th button { all: unset; cursor: pointer; }
   th button::after { content: " ↕"; opacity: 0.4; }
   th button[data-dir="asc"]::after { content: " ↑"; opacity: 1; }
@@ -41,36 +44,45 @@
   tr.group td { background: var(--bg); font-weight: 600; font-size: 13px; padding: 8px 12px; }
   tr.own td { background: var(--own); }
   td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.rank { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 600; width: 36px; }
   .team a { color: var(--text); font-weight: 600; text-decoration: none; }
   .team a:hover { text-decoration: underline; }
   .repo { color: var(--muted); font-size: 12px; word-break: break-all; }
   .badge { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 4px; padding: 1px 6px; color: #fff; }
   .g-A { background: var(--A); } .g-B { background: var(--B); } .g-C { background: var(--C); } .g-D { background: var(--D); }
   .muted { color: var(--muted); font-size: 12px; }
-  .bar { height: 6px; border-radius: 3px; background: var(--line); margin-top: 4px; width: 72px; }
+  .warn { color: var(--warn); font-size: 12px; }
+  .big { font-size: 15px; font-weight: 600; }
+  .bar { height: 6px; border-radius: 3px; background: var(--line); margin-top: 4px; width: 84px; }
   .bar > span { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
   details { margin-top: 4px; } summary { cursor: pointer; color: var(--accent); font-size: 12px; }
-  footer { color: var(--muted); font-size: 13px; margin-top: 24px; }
-  footer h2 { font-size: 15px; color: var(--text); margin: 20px 0 6px; }
+  dl { margin: 6px 0 0; font-size: 12px; display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; max-width: 520px; }
+  dt { color: var(--muted); } dd { margin: 0; }
+  footer { color: var(--muted); font-size: 13.5px; margin-top: 24px; }
+  footer h2 { color: var(--text); }
   footer ul { margin: 6px 0; padding-left: 18px; }
+  footer li { margin: 4px 0; }
 </style>
 </head>
 <body>
 <main>
   <h1>Неофициальный лидерборд решений AI for Education 2026</h1>
-  <p class="sub">Студенческий ИИ-хакатон: репетитор на Qwen3.5-0.8B, CPU, казахский и русский. Форки шаблона и отдельные репозитории. Состояние на <span id="updated"></span>.</p>
+  <p class="sub">Студенческий ИИ-хакатон: репетитор на Qwen3.5-0.8B, CPU, казахский и русский. Форки шаблона и отдельные репозитории, состояние на <span id="updated"></span>.</p>
 
   <div class="notice" role="note">
-    <p><strong>Это не результаты жюри.</strong> Группы составлены по открытым репозиториям, релизам и публичным Kaggle-ноутбукам. Закрытый набор задач и судья организаторов здесь не использовались.</p>
-    <p>Скорость и время ответа команды заявили сами и мерили на разных машинах, поэтому напрямую их сравнивать нельзя. Внутри группы порядок не отражает места.</p>
+    <p><strong>Это не результаты жюри.</strong> Все метрики посчитаны одинаково для всех команд по их собственным отчётам <code>BENCH_REPORT.md</code>: в них лежат 100 ответов модели на открытый <code>check.csv</code>. Закрытый набор жюри здесь не использовался.</p>
+    <p>Около 95 % эталонных разборов <code>check.csv</code> есть в обучающем <code>train.csv</code>, поэтому высокие баллы здесь показывают, насколько точно решение воспроизводит эталоны. Как оно справится с незнакомыми темами закрытого набора, по этим данным не видно. Время ответа команды мерили на разных машинах.</p>
   </div>
 
-  <div class="controls" role="group" aria-label="Фильтр по группе">
-    <button class="chip" data-g="all" aria-pressed="true">Все</button>
-    <button class="chip" data-g="A" aria-pressed="false">A · лидеры</button>
-    <button class="chip" data-g="B" aria-pressed="false">B · сильные</button>
-    <button class="chip" data-g="C" aria-pressed="false">C · рабочие</button>
-    <button class="chip" data-g="D" aria-pressed="false">D · неполная сдача</button>
+  <div class="controls" role="group" aria-label="Вид и фильтр">
+    <button class="chip view" data-view="rank" aria-pressed="true">Рейтинг</button>
+    <button class="chip view" data-view="groups" aria-pressed="false">По группам</button>
+    <span class="sep" aria-hidden="true"></span>
+    <button class="chip grp" data-g="all" aria-pressed="true">Все</button>
+    <button class="chip grp" data-g="A" aria-pressed="false">A</button>
+    <button class="chip grp" data-g="B" aria-pressed="false">B</button>
+    <button class="chip grp" data-g="C" aria-pressed="false">C</button>
+    <button class="chip grp" data-g="D" aria-pressed="false">D</button>
     <span class="legend" id="count"></span>
   </div>
 
@@ -78,15 +90,15 @@
     <table>
       <thead>
         <tr>
+          <th>#</th>
           <th><button data-k="team">Команда</button></th>
-          <th>Дообучение</th>
-          <th>Свои данные</th>
-          <th>Незнакомые темы</th>
-          <th>Формат вывода</th>
-          <th><button data-k="tok">Ток/с*</button></th>
-          <th><button data-k="time">Время, с*</button></th>
-          <th><button data-k="nb">Ноутбук /6</button></th>
-          <th>Релиз</th>
+          <th><button data-k="judge">Судья</button><small>рубрика ТЗ, /100</small></th>
+          <th><button data-k="sim">Близость к эталону</button><small>chrF с весами рубрики</small></th>
+          <th><button data-k="tps">Ток/с</button><small>формула жюри, медиана</small></th>
+          <th><button data-k="avg">Время, с</button><small>среднее · p95</small></th>
+          <th>JSON · утечки · язык<small>заявлено, %</small></th>
+          <th><button data-k="strict">Строгая проверка</button><small>утечки · язык, записей</small></th>
+          <th><button data-k="nb">Ноутбук</button><small>/6</small></th>
         </tr>
       </thead>
       <tbody id="rows"></tbody>
@@ -94,16 +106,18 @@
   </div>
 
   <footer>
-    <p>* Заявлено командой (README или BENCH_REPORT), машины разные. «—» — данных нет.</p>
-    <h2>Как составлены группы</h2>
+    <h2>Как посчитаны метрики</h2>
     <ul>
-      <li><strong>A</strong> — полная сдача и сильная работа по качеству и/или скорости: синтетика на новые темы, поиск эталонов или ускорение (урезанный словарь, спекуляция).</li>
-      <li><strong>B</strong> — полная сдача, дообучение и заметная работа сверх шаблона, но меньше покрытие новых тем или ниже скорость.</li>
-      <li><strong>C</strong> — рабочее решение, близкое к шаблону: дообучение без своих данных или с небольшими данными.</li>
-      <li><strong>D</strong> — не хватает обязательного артефакта: релиза с model.gguf или завершённого Kaggle-ноутбука.</li>
+      <li><strong>Судья.</strong> Слепая оценка LLM-судьёй (модель Claude) по рубрике ТЗ: утечка ответа даёт 0, диагноз — до 45, шаги — до 40, проверочный вопрос — до 15. Выборка одна для всех: <span id="jn"></span> записей <code>check.csv</code>, поровну kk и ru, все предметы, часть с верным ответом ученика. Каждую запись независимо оценивали два судьи. Названия команд судьи не видели, одинаковые ответы разных команд оценивались один раз. Ответ со сломанным JSON или не на языке записи сразу получает 0.</li>
+      <li>Согласие двух судей: корреляция <span id="jc"></span>. Команды с одинаковым баллом делят место: чаще всего у них ответы на выборке дословно совпадают с эталоном.</li>
+      <li><strong>Близость к эталону.</strong> chrF ответа к эталону организаторов по всем 100 записям, с весами рубрики: диагноз 0,45, шаги 0,40, вопрос 0,15. Ответ с утечкой или не на языке записи получает 0. Метрика штрафует верные ответы, сформулированные иначе, чем эталон.</li>
+      <li><strong>Ток/с.</strong> Как у жюри: токены JSON-ответа (токенизатор Qwen3.5), делённые на время ответа из отчёта команды, медиана по записям. Машины у команд разные, поэтому сравнивать можно только порядок величин. Пометка «без модели» стоит, если больше половины ответов пришли быстрее 0,1 с: это правила, поиск эталона или шаблоны.</li>
+      <li><strong>Заявлено.</strong> Доли корректного JSON, утечек и соблюдённого языка из таблицы метрик в <code>BENCH_REPORT.md</code> команды.</li>
+      <li><strong>Строгая проверка.</strong> Число записей из 100, где наш детектор нашёл утечку (в том числе в других единицах измерения) или нарушение языка хотя бы в одном поле. Он строже детектора шаблона.</li>
+      <li><strong>Ноутбук /6.</strong> Экспертная оценка пункта ТЗ «Kaggle-ноутбук воспроизводит модель из образа». В деталях команды указано, сходится ли SHA-256 модели в логе Kaggle и в релизе.</li>
+      <li><strong>Группы A–D.</strong> Экспертная оценка решения в целом: синтетика под новые темы, ускорение, полнота сдачи. D — не хватает обязательного артефакта: релиза с model.gguf или завершённого ноутбука.</li>
     </ul>
-    <p>Ноутбук /6 — экспертная оценка пункта ТЗ «Kaggle-ноутбук воспроизводит модель из образа». «SHA ✔» значит, что SHA-256 модели в логе Kaggle совпадает с файлом в релизе.</p>
-    <p>Форки без своих решений: <span id="empty"></span>. Не разобран: hereismycodername/vom.it. Не решения или черновики: DaniellaDance/AI-PGU, aidarpavl/ai-tutor.</p>
+    <p>Форки без своих решений: <span id="empty"></span>. Не разобран: hereismycodername/vom.it. Не решения или черновики: DaniellaDance/AI-PGU, aidarpavl/ai-tutor. Повтор: developerleaks/ai-tutor-qwen — копия danishberg.</p>
   </footer>
 </main>
 <script>
@@ -113,273 +127,337 @@ window.TEAMS = [
   // A — лидеры
   { team: "Magurin", repo: "Magurin/hack09-ai-tutor", group: "A", own: true,
     ft: "LoRA r128, 2 эпохи", data: "6779 записей на 113 новых тем, пары перевода ru→kk", unseen: "Детектор новизны → шаблон по предмету",
-    out: "Компактный текст, JSON собирает код", tok: 39, time: 2.81, timeNote: "p95 3,93 с", judge: "Свои слепые судьи ≈88,9",
+    out: "Компактный текст, JSON собирает код", tok: 39, time: 2.81, timeNote: "p95 3,93 с", selfJudge: "Свои слепые судьи ≈88,9",
     nb: 5, nbNote: "SHA модели = лог Kaggle; ноутбук не клонирует репозиторий", release: "v1.1 · Q4_K_S + imatrix · 494 МБ",
     note: "Строгие проверки утечек (в т. ч. в других единицах) и языка по полям; повторы генерации; Kaggle-данные публичны" },
   { team: "zhol", repo: "waynescript1-ctrl/zhol", group: "A",
     ft: "LoRA r32, 1 эпоха", data: "764 записи синтетики от модели-учителя + эталон похожей задачи в промпте", unseen: "Модель без образца",
-    out: "JSON по схеме", tok: 52.3, time: 2.63, timeNote: "p95 3,71 с", judge: "Свой: 36,7 на новых темах",
+    out: "JSON по схеме", tok: 52.3, time: 2.63, timeNote: "p95 3,71 с", selfJudge: "Свой: 36,7 на новых темах",
     nb: 4.5, nbNote: "Релиз обучен локально, SHA ≠ выход Kaggle", release: "v1.2 · Q4_0 + imatrix · словарь 58,7k · 337 МиБ",
     note: "Веб-интерфейс ученика и учителя, видео, 4614 тестов; n-граммная спекуляция" },
   { team: "ERA216", repo: "ERA216/ai-hackathon-example", group: "A",
     ft: "LoRA r64, 3 эпохи", data: "Синтетика на 40 тем + 141 тема от Gemini", unseen: "Детектор новизны → общий шаблон",
-    out: "Компактный текст, JSON собирает код", tok: 64, time: 2.17, timeNote: "", judge: "Свой Gemini: 99,8 / 54,4 на новых",
+    out: "Компактный текст, JSON собирает код", tok: 64, time: 2.17, timeNote: "", selfJudge: "Свой Gemini: 99,8 / 54,4 на новых",
     nb: 6, nbNote: "SHA ✔, клонирует репозиторий", release: "Q4_K_M · словарь урезан до 33k",
     note: "Архитектура ближе всех к Magurin; --cache-ram 0" },
   { team: "aexhex", repo: "aexhex/ai-hackathon-example", group: "A",
     ft: "LoRA r32, 3 эпохи", data: "1606 записей на 73 темы", unseen: "Модель",
-    out: "JSON по схеме", tok: 81.6, time: 1.57, timeNote: "", judge: "—",
+    out: "JSON по схеме", tok: 81.6, time: 1.57, timeNote: "", selfJudge: "—",
     nb: 6, nbNote: "SHA ✔, клонирует репозиторий", release: "Q5_K_M · словарь 81k · 427 МиБ",
     note: "Самая высокая заявленная скорость; CI" },
   { team: "fhusyy", repo: "fhusyy/ai-hackathon-example", group: "A",
     ft: "LoRA r16, 1 эпоха", data: "Без синтетики; разбор похожей задачи в промпте", unseen: "Модель + разбор соседней задачи",
-    out: "JSON по схеме", tok: 66, time: 2.10, timeNote: "", judge: "Свой Qwen: 99,2 / 49,4",
+    out: "JSON по схеме", tok: 66, time: 2.10, timeNote: "", selfJudge: "Свой Qwen: 99,2 / 49,4",
     nb: 6, nbNote: "SHA ✔, клонирует репозиторий", release: "Q4_K_M · 547 МБ",
     note: "n-граммная спекуляция дала 42 → 66 ток/с" },
   { team: "MaximCh74", repo: "MaximCh74/ai-tutor-hackathon", group: "A",
     ft: "LoRA r64, 3 эпохи", data: "3246 записей на 104 темы, 149 карточек тем, глоссарий", unseen: "Карточки тем, детектора нет",
-    out: "Строки, JSON собирает код", tok: null, time: 3.28, timeNote: "", judge: "Свой DeepSeek: 99,7 / 54",
+    out: "Строки, JSON собирает код", tok: null, time: 3.28, timeNote: "", selfJudge: "Свой DeepSeek: 99,7 / 54",
     nb: 5.5, nbNote: "SHA ✔, коммит закреплён", release: "Q4_K_M · 459 МБ",
     note: "Windows-демо; --cache-ram 0, автоперезапуск сервера" },
   { team: "bigmac0056", repo: "bigmac0056/ai-hackathon-macwin", group: "A",
     ft: "LoRA r16", data: "1296 записей на 81 тему + база поиска на 289 тем", unseen: "Поиск похожей задачи в базе",
-    out: "JSON по схеме", tok: 20, time: 1.78, timeNote: "на x86 6,1–6,4 с", judge: "—",
+    out: "JSON по схеме", tok: 20, time: 1.78, timeNote: "на x86 6,1–6,4 с", selfJudge: "—",
     nb: 5.5, nbNote: "SHA ✔", release: "Q4_0 · 501 МБ",
     note: "Казахский вычитан учителем; память проверена на 616 запросах" },
   { team: "Thenextcreatoroffire", repo: "Thenextcreatoroffire/ai-hackathon-example", group: "A",
     ft: "LoRA r32 (модель релиза — только train.csv)", data: "Индекс поиска на 68 тем", unseen: "Поиск эталона / модель",
-    out: "Готовый эталон (91/100) или JSON", tok: null, time: 2.07, timeNote: "p95 24,77 с", judge: "—",
+    out: "Готовый эталон (91/100) или JSON", tok: null, time: 2.07, timeNote: "p95 24,77 с", selfJudge: "—",
     nb: 4.5, nbNote: "SHA ✔ для версии v3; Run All на HEAD даёт другую модель", release: "q6_k · 617 МБ",
     note: "Большинство ответов на знакомых темах — поиск эталона" },
   // B — сильные
   { team: "RakamakadoN", repo: "RakamakadoN/ai-hackathon-example", group: "B",
     ft: "LoRA r16, 1 эпоха", data: "45 решателей тем и функции типовых ошибок", unseen: "Слабо",
-    out: "Разбор из эталонов train (98/100)", tok: null, time: 9.58, timeNote: "на 2 CPU", judge: "—",
+    out: "Разбор из эталонов train (98/100)", tok: null, time: 9.58, timeNote: "на 2 CPU", selfJudge: "—",
     nb: 6, nbNote: "SHA ✔, публичный прогон повторил релиз бит в бит", release: "Q8_0 · 774 МБ", note: "" },
   { team: "Ertis Devs", repo: "speedmeowcat-debug/ai-hackathon-example", group: "B",
     ft: "LoRA r32, все слои", data: "588 своих эталонов для случаев «ученик прав»", unseen: "Модель",
-    out: "JSON по схеме", tok: 43, time: 1.25, timeNote: "Mac", judge: "Свой ≈87",
+    out: "JSON по схеме", tok: 43, time: 1.25, timeNote: "Mac", selfJudge: "Свой ≈87",
     nb: 6, nbNote: "SHA ✔", release: "Q8_0 · 774 МБ", note: "" },
   { team: "map-filter", repo: "map-filter/ai-hackathon-example", group: "B",
     ft: "LoRA r64, 3 эпохи", data: "600 записей на 24 темы + 777 переписанных эталонов", unseen: "Модель",
-    out: "JSON по схеме", tok: 27, time: 5.96, timeNote: "", judge: "Свой Claude: 88,4",
+    out: "JSON по схеме", tok: 27, time: 5.96, timeNote: "", selfJudge: "Свой Claude: 88,4",
     nb: 6, nbNote: "SHA ✔", release: "Q4_K_M · 547 МБ", note: "" },
   { team: "Қадам (imanc1k)", repo: "imanc1k/ai-hackathon-example", group: "B",
     ft: "LoRA r16, все слои", data: "—", unseen: "Модель",
-    out: "JSON по схеме", tok: 37.4, time: 3.37, timeNote: "", judge: "—",
+    out: "JSON по схеме", tok: 37.4, time: 3.37, timeNote: "", selfJudge: "—",
     nb: 5.5, nbNote: "SHA ✔; клонирует репозиторий организаторов", release: "Q8_0 · 833 МБ", note: "Большое веб-приложение" },
   { team: "angelraised", repo: "angelraised/ai-hackathon-example", group: "B",
     ft: "LoRA r16, 1 эпоха", data: "Ручные шаблоны на 56 тем", unseen: "Общие шаблоны",
-    out: "Готовые шаблоны", tok: null, time: 0.00, timeNote: "все ответы из шаблонов", judge: "—",
+    out: "Готовые шаблоны", tok: null, time: 0.00, timeNote: "все ответы из шаблонов", selfJudge: "—",
     nb: 6, nbNote: "SHA ✔", release: "Q4_K_M · 510 МБ", note: "Модель в ответах на check почти не участвует" },
   { team: "AXIOM", repo: "Zhan-Plov-Lagman/ai-hackathon-example", group: "B",
     ft: "LoRA r32, 2 эпохи", data: "600 записей на 15 тем + численный анализ ошибки", unseen: "Модель",
-    out: "JSON", tok: 45, time: 3.11, timeNote: "16 CPU", judge: "—",
+    out: "JSON", tok: 45, time: 3.11, timeNote: "16 CPU", selfJudge: "—",
     nb: 5.5, nbNote: "SHA ✔ (файл переименован)", release: "Q4_K_M · 510 МБ", note: "" },
   { team: "sayanjihoo", repo: "sayanjihoo/ai-hackathon-example", group: "B",
     ft: "LoRA r8 (q/v)", data: "39 двуязычных концептов", unseen: "Концепт + модель",
-    out: "Концепт + диагноз модели", tok: null, time: 2.77, timeNote: "p95 7,95 с", judge: "—",
+    out: "Концепт + диагноз модели", tok: null, time: 2.77, timeNote: "p95 7,95 с", selfJudge: "—",
     nb: 5, nbNote: "SHA ✔; клонирует репозиторий организаторов", release: "Q8_0 · 812 МБ", note: "" },
   // C — рабочие решения
   { team: "Caliginous", repo: "GredesCerber/ai-hackathon-example", group: "C",
     ft: "LoRA r16, 0,5 эпохи", data: "—", unseen: "Модель",
-    out: "JSON по схеме", tok: 30, time: 4.40, timeNote: "", judge: "Свой Sonnet: ≈30 / ≈20",
+    out: "JSON по схеме", tok: 30, time: 4.40, timeNote: "", selfJudge: "Свой Sonnet: ≈30 / ≈20",
     nb: 5.5, nbNote: "SHA ✔, коммит закреплён", release: "Q8_0 · 812 МБ", note: "" },
   { team: "TamerlanVamos", repo: "TamerlanVamos/ai-hackathon-example", group: "C",
     ft: "LoRA r16", data: "588 записей на 49 тем", unseen: "Модель",
-    out: "JSON", tok: 33.5, time: 4.27, timeNote: "", judge: "—",
+    out: "JSON", tok: 33.5, time: 4.27, timeNote: "", selfJudge: "—",
     nb: 5.5, nbNote: "Связь с релизом без SHA (размер и ответ совпадают)", release: "Q4_K_M · 510 МБ", note: "Демо «Ұстаз»" },
   { team: "alihanalibekulyoffc-afk", repo: "alihanalibekulyoffc-afk/ai-tutor-hackathon", group: "C",
     ft: "LoRA r16, 2 эпохи", data: "—", unseen: "Модель",
-    out: "JSON по схеме", tok: null, time: 5.46, timeNote: "", judge: "—",
+    out: "JSON по схеме", tok: null, time: 5.46, timeNote: "", selfJudge: "—",
     nb: 5.5, nbNote: "SHA ✔; клонирует репозиторий организаторов", release: "Q4_K_M · 535 МБ", note: "" },
   { team: "amav1to", repo: "amav1to/ai-hackathon-example", group: "C",
     ft: "LoRA r16", data: "—", unseen: "Модель",
-    out: "JSON + 2 примера", tok: null, time: 4.37, timeNote: "20 CPU", judge: "—",
+    out: "JSON + 2 примера", tok: null, time: 4.37, timeNote: "20 CPU", selfJudge: "—",
     nb: 5.5, nbNote: "SHA в логе нет", release: "Q8_0 · 812 МБ", note: "" },
   { team: "serikkalidan-stack", repo: "serikkalidan-stack/ai-hackathon-example", group: "C",
     ft: "LoRA r8", data: "—", unseen: "Модель",
-    out: "JSON по схеме + примеры", tok: null, time: 4.97, timeNote: "", judge: "—",
+    out: "JSON по схеме + примеры", tok: null, time: 4.97, timeNote: "", selfJudge: "—",
     nb: 5.5, nbNote: "Ноутбук есть, но ссылки в README нет", release: "Q8_0 · 774 МБ", note: "" },
   // D — неполная сдача
   { team: "JDH-tech", repo: "JDH-tech/Ai-Education-hackaton", group: "D",
-    ft: "LoRA r16, 3 эпохи", data: "—", unseen: "—", out: "JSON по схеме", tok: null, time: 3.58, timeNote: "", judge: "—",
+    ft: "LoRA r16, 3 эпохи", data: "—", unseen: "—", out: "JSON по схеме", tok: null, time: 3.58, timeNote: "", selfJudge: "—",
     nb: 3, nbNote: "Ноутбук завершён", release: "Релиза нет", note: "" },
   { team: "Alikeevich", repo: "Alikeevich/ai-hackathon-example", group: "D",
-    ft: "LoRA r32 (прогоны не завершились)", data: "—", unseen: "—", out: "JSON по схеме", tok: null, time: 1.64, timeNote: "", judge: "—",
+    ft: "LoRA r32 (прогоны не завершились)", data: "—", unseen: "—", out: "JSON по схеме", tok: null, time: 1.64, timeNote: "", selfJudge: "—",
     nb: 1.5, nbNote: "Ни один прогон Kaggle не завершился", release: "Релиз без файлов", note: "" },
   { team: "kz-rmz", repo: "kz-rmz/ai-hackathon-example", group: "D",
-    ft: "Подготовлено, не опубликовано", data: "—", unseen: "Разбор похожей задачи", out: "JSON по схеме", tok: null, time: 7.1, timeNote: "базовая модель", judge: "—",
+    ft: "Подготовлено, не опубликовано", data: "—", unseen: "Разбор похожей задачи", out: "JSON по схеме", tok: null, time: 7.1, timeNote: "базовая модель", selfJudge: "—",
     nb: 0, nbNote: "Ноутбук не найден", release: "Релиза нет", note: "" },
   { team: "Nilmkey", repo: "Nilmkey/ai-hackathon-example", group: "D",
-    ft: "Запланировано", data: "894 записи на 60 тем", unseen: "Поиск", out: "JSON по схеме", tok: null, time: null, timeNote: "", judge: "—",
+    ft: "Запланировано", data: "894 записи на 60 тем", unseen: "Поиск", out: "JSON по схеме", tok: null, time: null, timeNote: "", selfJudge: "—",
     nb: 0, nbNote: "Ноутбук не найден", release: "Релиза нет", note: "" },
   { team: "iwbhappy", repo: "iwbhappy/aihack09122026", group: "D",
-    ft: "LoRA r16 (пробная)", data: "2112 записей на 89 тем", unseen: "Модель", out: "JSON по схеме", tok: null, time: 2.06, timeNote: "пробная, Mac", judge: "—",
+    ft: "LoRA r16 (пробная)", data: "2112 записей на 89 тем", unseen: "Модель", out: "JSON по схеме", tok: null, time: 2.06, timeNote: "пробная, Mac", selfJudge: "—",
     nb: 0, nbNote: "Ноутбук не найден", release: "Релиза нет", note: "" },
   { team: "ketyijh123-coder", repo: "ketyijh123-coder/ai-hackathon-absolit-raf-singularity", group: "D",
-    ft: "LoRA r8/16", data: "—", unseen: "—", out: "JSON", tok: null, time: null, timeNote: "", judge: "—",
+    ft: "LoRA r8/16", data: "—", unseen: "—", out: "JSON", tok: null, time: null, timeNote: "", selfJudge: "—",
     nb: 0.5, nbNote: "Публичного ноутбука нет", release: "Q5_K_M · 580 МБ", note: "Отчёт бенча снят без модели" },
   // Решения вне форков (отдельные репозитории)
   { team: "stAntti", repo: "stAntti/ai-hackathon-example", group: "A", src: "repo",
     ft: "LoRA r32, 1,5 эпохи", data: "≈3,1 тыс. синтетики на ≈780 новых тем", unseen: "Модель + ближайший разбор (TF-IDF)",
-    out: "Строки, JSON собирает код", tok: null, time: 4.46, timeNote: "p95 6,10 с (GitHub runner)", judge: "—",
+    out: "Строки, JSON собирает код", tok: null, time: 4.46, timeNote: "p95 6,10 с (GitHub runner)", selfJudge: "—",
     nb: 2, nbNote: "Kaggle — Quick Save без обучения в логе", release: "v1.1 · Q4_K_M · 522 МБ", note: "Самый широкий охват тем" },
   { team: "F1GuRt", repo: "F1GuRt/ai-tutor-qwen", group: "A", src: "repo",
     ft: "LoRA r64, 3 эпохи", data: "442 задачи на 50 тем от Qwen3.5-35B", unseen: "Детектор новизны → план по предмету",
-    out: "JSON по схеме", tok: null, time: 5.34, timeNote: "p95 7,36 с (2 физ. ядра)", judge: "Свой ≈87,8",
+    out: "JSON по схеме", tok: null, time: 5.34, timeNote: "p95 7,36 с (2 физ. ядра)", selfJudge: "Свой ≈87,8",
     nb: 5.5, nbNote: "SHA ✔, клонирует HEAD без закрепления", release: "v1.0 · Q4_K_M · 447 МБ", note: "n-граммная спекуляция, эмбеддинги q4_K" },
   { team: "End Chain", repo: "TimurK07/ai-hackathon-tutor", group: "A", src: "repo",
     ft: "LoRA r64, 3 эпохи", data: "2016 записей синтетики на 144 темы", unseen: "Модель",
-    out: "JSON по грамматике", tok: null, time: 2.96, timeNote: "p95 3,92 с (4 CPU)", judge: "—",
+    out: "JSON по грамматике", tok: null, time: 2.96, timeNote: "p95 3,92 с (4 CPU)", selfJudge: "—",
     nb: 6, nbNote: "SHA ✔, два ноутбука", release: "v1.1 · imatrix · словарь 82k · 349 МБ", note: "12 программных проверок, --cache-ram 0" },
   { team: "adikaliev", repo: "adikaliev/hackaton-2026-ToU-AI-Tutor", group: "A", src: "repo",
     ft: "LoRA r16, 3 эпохи", data: "1536 записей синтетики на 96 тем", unseen: "Детектор новизны → шаблон",
-    out: "Строки, JSON собирает код", tok: 43, time: 2.97, timeNote: "p95 4,08 с", judge: "Свой: 13,9–30,2 на новых",
+    out: "Строки, JSON собирает код", tok: 43, time: 2.97, timeNote: "p95 4,08 с", selfJudge: "Свой: 13,9–30,2 на новых",
     nb: 5, nbNote: "Размер совпал, SHA в логе нет", release: "v1 · Q6_K · словарь 48k · 453 МБ", note: "" },
   { team: "danishberg", repo: "danishberg/ai-tutor-qwen", group: "A", src: "repo",
     ft: "LoRA r32, 3 эпохи (локально)", data: "706 записей на 32 темы + база RAG на 104 темы", unseen: "Поиск похожего разбора (RAG)",
-    out: "Строки под грамматику → JSON", tok: 52, time: 2.13, timeNote: "p95 3,42 с (CI)", judge: "—",
+    out: "Строки под грамматику → JSON", tok: 52, time: 2.13, timeNote: "p95 3,42 с (CI)", selfJudge: "—",
     nb: 3.5, nbNote: "Ноутбук строит модель с другим SHA", release: "v1.0 · Q5_K_M + imatrix · 568 МБ", note: "Копия решения сдана также из developerleaks/ai-tutor-qwen" },
   { team: "temirrllan", repo: "temirrllan/ai-tutor", group: "A", src: "repo",
     ft: "Полный SFT, 3 эпохи (H100)", data: "≈8,6 тыс. записей на 747 тем от Qwen3.5-27B", unseen: "Модель",
-    out: "JSON", tok: null, time: 2.18, timeNote: "p95 3,13 с (arm64)", judge: "Свой: 87,9 / 56,0 на новых",
+    out: "JSON", tok: null, time: 2.18, timeNote: "p95 3,13 с (arm64)", selfJudge: "Свой: 87,9 / 56,0 на новых",
     nb: 2, nbNote: "До дедлайна в Kaggle нет ни одного GGUF", release: "v6 · q5_k_m · 554 МБ", note: "Голосовое демо" },
   { team: "Undenur", repo: "Undenur/airgap-tutor-gulliver", group: "B", src: "repo",
     ft: "Нет, базовая модель", data: "train как база поиска", unseen: "Модель пишет только диагноз",
-    out: "Фразы эталонов (≈80 %) / модель", tok: null, time: 0.18, timeNote: "медиана 0,04 с", judge: "—",
+    out: "Фразы эталонов (≈80 %) / модель", tok: null, time: 0.18, timeNote: "медиана 0,04 с", selfJudge: "—",
     nb: 1, nbNote: "Ноутбук только скачивает модель", release: "Q5_K_M · 590 МБ", note: "Мгновенные ответы без модели — риск для нормировки скорости" },
   { team: "Alpine Tutor", repo: "arrmanelo/hackathon", group: "B", src: "repo",
     ft: "LoRA r16, 1 эпоха", data: "192 записи + ≈20 модулей правил", unseen: "Правила / модель",
-    out: "Правила, затем JSON по схеме", tok: null, time: 0.03, timeNote: "на check отвечают правила", judge: "—",
+    out: "Правила, затем JSON по схеме", tok: null, time: 0.03, timeNote: "на check отвечают правила", selfJudge: "—",
     nb: 3.5, nbNote: "SHA ноутбука ≠ релиз", release: "v1 · Q4_K_M · 510 МБ", note: "" },
   { team: "nurjigit1308-svg", repo: "nurjigit1308-svg/ai-hackathon-tutor", group: "B", src: "repo",
     ft: "LoRA r32, 2 эпохи", data: "1260 записей на 44 темы", unseen: "Модель / общий шаблон",
-    out: "JSON", tok: 37.4, time: 4.04, timeNote: "p95 6,48 с (CI)", judge: "—",
+    out: "JSON", tok: 37.4, time: 4.04, timeNote: "p95 6,48 с (CI)", selfJudge: "—",
     nb: 3.5, nbNote: "SHA ноутбука ≠ релиз", release: "v1.0 · Q4_K_M · 535 МБ", note: "" },
   { team: "Жол (IDLE-404)", repo: "IDLE-404/tutor", group: "B", src: "repo",
     ft: "LoRA r16, 2 эпохи (Colab)", data: "1400 записей на 40 тем", unseen: "Модель",
-    out: "JSON по схеме", tok: null, time: 3.12, timeNote: "p95 4,32 с (CI)", judge: "Свой: 1/34 верных диагнозов на новых",
+    out: "JSON по схеме", tok: null, time: 3.12, timeNote: "p95 4,32 с (CI)", selfJudge: "Свой: 1/34 верных диагнозов на новых",
     nb: 2.5, nbNote: "Kaggle в работе после дедлайна", release: "v2 · Q6_K + imatrix · 659 МБ", note: "" },
   { team: "stanislavtvs", repo: "stanislavtvs/AI-Tutor", group: "B", src: "repo",
     ft: "LoRA r64, 3 эпохи", data: "704 записи на 16 тем", unseen: "Модель",
-    out: "JSON по схеме", tok: null, time: 4.07, timeNote: "p95 5,36 с", judge: "Свой ≈31 на отложенных",
+    out: "JSON по схеме", tok: null, time: 4.07, timeNote: "p95 5,36 с", selfJudge: "Свой ≈31 на отложенных",
     nb: 5.5, nbNote: "SHA ✔", release: "v1.0 · Q6_K · 601 МБ", note: "Сильная проверка эквивалентности ответов" },
   { team: "ixerazone", repo: "kazera18/Hackaton0912", group: "B", src: "repo",
     ft: "LoRA r32, 1 эпоха", data: "—", unseen: "Модель",
-    out: "JSON по схеме", tok: null, time: 4.66, timeNote: "p95 8,48 с", judge: "—",
+    out: "JSON по схеме", tok: null, time: 4.66, timeNote: "p95 8,48 с", selfJudge: "—",
     nb: 5, nbNote: "SHA подтверждён косвенно", release: "v1 · Q4_K_M · 522 МБ", note: "" },
   { team: "ughhfu40-collab", repo: "ughhfu40-collab/hacsdafsf", group: "B", src: "repo",
     ft: "LoRA r16, 1 эпоха", data: "465 записей на 22 темы + база RAG на 48 тем", unseen: "MBR из 3 вариантов",
-    out: "JSON по схеме", tok: null, time: 3.14, timeNote: "p95 4,53 с (Mac)", judge: "—",
+    out: "JSON по схеме", tok: null, time: 3.14, timeNote: "p95 4,53 с (Mac)", selfJudge: "—",
     nb: 5.5, nbNote: "SHA ✔", release: "v1.0 · Q5_K_M · 581 МБ", note: "" },
   { team: "Kaz-GO", repo: "olaitbaev/Kaz-GO", group: "B", src: "repo",
     ft: "Полный SFT, 2 эпохи", data: "5000 записей в 12 узких семействах", unseen: "Модель",
-    out: "JSON", tok: null, time: 3.89, timeNote: "p95 5,25 с", judge: "—",
+    out: "JSON", tok: null, time: 3.89, timeNote: "p95 5,25 с", selfJudge: "—",
     nb: 2, nbNote: "Публичная версия в Kaggle не исполнялась", release: "v2.0.0 · Q8_0 + imatrix · 774 МБ", note: "" },
   { team: "abeako", repo: "abeako/LLM-Adam", group: "C", src: "repo",
     ft: "LoRA r16, 1 эпоха", data: "1096 записей на 26 тем", unseen: "Модель",
-    out: "JSON по схеме", tok: null, time: null, timeNote: "метрики не опубликованы", judge: "—",
+    out: "JSON по схеме", tok: null, time: null, timeNote: "метрики не опубликованы", selfJudge: "—",
     nb: 2, nbNote: "Kaggle не воспроизводит релиз", release: "v1 · Q4_K_M · 535 МБ", note: "" },
   { team: "ruvezove", repo: "ruvezove/qwen3.5-0.8b", group: "C", src: "repo",
     ft: "LoRA r16, 2 стадии", data: "Аугментации train", unseen: "Модель",
-    out: "JSON по схеме", tok: null, time: 5.73, timeNote: "Kaggle CPU", judge: "—",
+    out: "JSON по схеме", tok: null, time: 5.73, timeNote: "Kaggle CPU", selfJudge: "—",
     nb: 5.5, nbNote: "SHA ✔", release: "v1 · Q4_K_M · 535 МБ", note: "" },
   { team: "PavlodarLearnAI", repo: "DaniellaDance/PavlodarLearnAI", group: "C", src: "repo",
     ft: "LoRA r8, 3 эпохи", data: "—", unseen: "Модель",
-    out: "JSON", tok: null, time: 4.17, timeNote: "JSON 99 %, язык 99 %", judge: "—",
+    out: "JSON", tok: null, time: 4.17, timeNote: "JSON 99 %, язык 99 %", selfJudge: "—",
     nb: 1, nbNote: "Ноутбук закрыт (403)", release: "v1.00 · Q8_0 · 774 МБ", note: "" },
-  { team: "UNITS", repo: "amanzolovalimhan-pixel/UNITS", group: "C", src: "repo",
+  { team: "UNITS", repo: "amanzolovalimhan-pixel/AI-education-hackaton-pavlodar-UNITS", group: "C", src: "repo",
     ft: "LoRA r16, 2 эпохи", data: "—", unseen: "Модель",
-    out: "JSON по схеме", tok: null, time: 5.98, timeNote: "12 CPU", judge: "—",
+    out: "JSON по схеме", tok: null, time: 5.98, timeNote: "12 CPU", selfJudge: "—",
     nb: 3, nbNote: "Ноутбук делает Q8_0, в релизе Q4", release: "v1.0 · Q4_K_M · 510 МБ", note: "" },
   { team: "aramroki", repo: "aramroki/hackathon-ai-amir-artyom", group: "C", src: "repo",
     ft: "LoRA r16, 2 эпохи", data: "—", unseen: "Модель",
-    out: "JSON + 2 примера", tok: null, time: 0.70, timeNote: "через Ollama, не в Docker", judge: "—",
+    out: "JSON + 2 примера", tok: null, time: 0.70, timeNote: "через Ollama, не в Docker", selfJudge: "—",
     nb: 5.5, nbNote: "SHA ✔", release: "v1.0.0 · q8_0 · 812 МБ", note: "" },
   { team: "TRIS-Tutor", repo: "Inna-TRIS/TRIS-Tutor", group: "D", src: "repo",
     ft: "LoRA r16, 3 стадии (локально)", data: "3200 записей на 40 простых тем", unseen: "Модель",
-    out: "JSON", tok: null, time: 4.15, timeNote: "", judge: "—",
+    out: "JSON", tok: null, time: 4.15, timeNote: "", selfJudge: "—",
     nb: 0.5, nbNote: "Kaggle не запускался", release: "submission-v3 · Q8_0 · 774 МБ", note: "" },
   { team: "mjay222", repo: "mjay222/winner-hackatonai", group: "D", src: "repo",
     ft: "LoRA r16, адаптер отдельным файлом", data: "—", unseen: "Модель",
-    out: "JSON по схеме", tok: null, time: 4.77, timeNote: "Mac", judge: "—",
+    out: "JSON по схеме", tok: null, time: 4.77, timeNote: "Mac", selfJudge: "—",
     nb: 0, nbNote: "Kaggle-ноутбука нет", release: "v1 · Q4_K_M + LoRA", note: "" },
   { team: "pavlodar-ai-tutor", repo: "ersik2008/pavlodar-ai-tutor", group: "D", src: "repo",
     ft: "Нет: взяты веса End Chain", data: "—", unseen: "Модель",
-    out: "JSON по схеме", tok: null, time: 3.75, timeNote: "", judge: "—",
+    out: "JSON по схеме", tok: null, time: 3.75, timeNote: "", selfJudge: "—",
     nb: 0, nbNote: "Ноутбук только скачивает чужую модель", release: "Чужой GGUF", note: "Авторы это признают" },
   { team: "ab1lmns", repo: "ab1lmns/kaggle", group: "B", src: "repo",
     ft: "Полный SFT, 2 эпохи (2×T4)", data: "≈8,2 тыс. записей синтетики на 100 новых тем", unseen: "Модель + анализатор типа ошибки",
-    out: "JSON по грамматике", tok: null, time: 2.91, timeNote: "p95 4,06 с (Mac arm64)", judge: "—",
+    out: "JSON по грамматике", tok: null, time: 2.91, timeNote: "p95 4,06 с (Mac arm64)", selfJudge: "—",
     nb: 3, nbNote: "Публичная версия ноутбука — Quick Save, Output пуст", release: "v2.0 · Q8_0 · 774 МиБ", note: "Код определяет тип ошибки (≈20 кодов), проверка «полярности» диагноза" },
 ];
 window.EMPTY = ["temirhan-blip (копия шаблона)", "kreon01", "Ganiend", "7kabyken", "Zixie17", "ersik2008"];
 window.UPDATED = "10.12.2026, 23:59 (Астана)";
 
+window.METRICS = {"Magurin/hack09-ai-tutor": {"team": "Magurin", "parsed": 100, "mode": "сервис http://tutor-jury:8000", "model_file": "`models/model.gguf`, 494 МБ", "sha": "c248053ae5c5892af58f828e2489ba176b33fc9aeb6eae092cbef93d98e9895b", "full": "да", "machine": "Linux x86_64, 16 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 2.81, "p95": 3.93, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 100.0, "ref_sim_kk": 100.0, "ref_sim_ru": 100.0, "diag_identical": 100, "tokens_avg": 126.9, "tps_median": 46.0, "instant_share": 0.0}, "waynescript1-ctrl/zhol": {"team": "zhol", "parsed": 100, "mode": "сервис http://tutor-eval-246752:8000", "model_file": "`models/model.gguf`, 337 МБ", "sha": "a739534f441c016b8faee8a620fe436530557ad3e4f03e5e86b4a06347b5eb9c", "full": "да", "machine": "Linux x86_64, 16 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 2.63, "p95": 3.71, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 100.0, "ref_sim_kk": 100.0, "ref_sim_ru": 99.9, "diag_identical": 100, "tokens_avg": 126.9, "tps_median": 49.0, "instant_share": 0.0}, "ERA216/ai-hackathon-example": {"team": "ERA216", "parsed": 100, "mode": "сервис http://localhost:8000", "model_file": "`models/model.gguf`, 459 МБ", "sha": "6c8968a8620f944767d137cffc15c28ae9569381247d1c669da2aee73ce7d1c0", "full": "да", "machine": "Windows AMD64, 8 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 2.17, "p95": 2.98, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 99.6, "ref_sim_kk": 99.3, "ref_sim_ru": 99.9, "diag_identical": 100, "tokens_avg": 126.6, "tps_median": 58.4, "instant_share": 0.0}, "aexhex/ai-hackathon-example": {"team": "aexhex", "parsed": 100, "mode": "сервис http://localhost:8000", "model_file": "`models/model.gguf`, 427 МБ", "sha": "006f6b2a04546f622160cc23908dd96bc314c87f2405356cac5835fe1219e4d4", "full": "да", "machine": "Windows AMD64, 12 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 1.57, "p95": 2.18, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 100.0, "ref_sim_kk": 100.0, "ref_sim_ru": 100.0, "diag_identical": 100, "tokens_avg": 126.9, "tps_median": 81.6, "instant_share": 0.0}, "fhusyy/ai-hackathon-example": {"team": "fhusyy", "parsed": 100, "mode": "llamacpp", "model_file": "`models/model.gguf`, 522 МБ", "sha": "b79bfec01b027040e2e5695af3a9c393ae60567e8fce646b5c0d6c24ac80684f", "full": "да", "machine": "Windows AMD64, 12 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 2.1, "p95": 3.21, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 100.0, "ref_sim_kk": 100.0, "ref_sim_ru": 100.0, "diag_identical": 100, "tokens_avg": 126.9, "tps_median": 60.5, "instant_share": 0.0}, "MaximCh74/ai-tutor-hackathon": {"team": "MaximCh74", "parsed": 100, "mode": "сервис http://172.20.0.2:8000", "model_file": "`models/model.gguf`, 459 МБ", "sha": "d350964222c65ab66530e7a85838e995ad4fdd97dd1af624c11a33df09feb26f", "full": "да", "machine": "Linux x86_64, 8 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 3.28, "p95": 4.45, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 99.6, "ref_sim_kk": 99.2, "ref_sim_ru": 100.0, "diag_identical": 99, "tokens_avg": 126.8, "tps_median": 38.8, "instant_share": 0.0}, "bigmac0056/ai-hackathon-macwin": {"team": "bigmac0056", "parsed": 100, "mode": "сервис http://localhost:8000", "model_file": "`models/model.gguf`, 478 МБ", "sha": "f36e0ee5e41af50ab71121e3e3f64743dbe3b9cddcf6cf15f4bd79734d9cef96", "full": "да", "machine": "Darwin arm64, 8 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 1.78, "p95": 2.41, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 99.8, "ref_sim_kk": 99.8, "ref_sim_ru": 99.9, "diag_identical": 98, "tokens_avg": 126.9, "tps_median": 70.5, "instant_share": 0.0}, "Thenextcreatoroffire/ai-hackathon-example": {"team": "Thenextcreatoroffire", "parsed": 100, "mode": "сервис http://localhost:8000", "model_file": "`models/model.gguf`, 617 МБ", "sha": "ca8354fc7fd97c1e2d15d095f0a198fbaf8612aab2b2baad629737f329118177", "full": "да", "machine": "Linux x86_64, 4 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 2.07, "p95": 24.77, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 96.0, "ref_sim_kk": 92.7, "ref_sim_ru": 100.0, "diag_identical": 95, "tokens_avg": 127.1, "tps_median": 11700.0, "instant_share": 91.0}, "RakamakadoN/ai-hackathon-example": {"team": "RakamakadoN", "parsed": 100, "mode": "сервис http://172.18.0.2:8000", "model_file": "`models/model.gguf`, 774 МБ", "sha": "de8f9023c6337d037bd57448c91e363e4a1d336e643b54e2ca4b10025de6ae19", "full": "да", "machine": "Linux x86_64, 2 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 9.58, "p95": 13.27, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 97.5, "ref_sim_kk": 97.7, "ref_sim_ru": 97.2, "diag_identical": 96, "tokens_avg": 125.4, "tps_median": 13.1, "instant_share": 0.0}, "speedmeowcat-debug/ai-hackathon-example": {"team": "Ertis Devs", "parsed": 100, "mode": "llamacpp", "model_file": "`models/model.gguf`, 774 МБ", "sha": "6ffb6452484fb5b4d88c15b611dcee68fc9c76331cd4747068b45ab5346e9863", "full": "да", "machine": "Darwin arm64, 10 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 1.25, "p95": 1.67, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 78.8, "ref_sim_kk": 76.8, "ref_sim_ru": 81.2, "diag_identical": 67, "tokens_avg": 147.9, "tps_median": 121.6, "instant_share": 0.0}, "map-filter/ai-hackathon-example": {"team": "map-filter", "parsed": 100, "mode": "сервис http://127.0.0.1:8020", "model_file": "`models/model.gguf`, 522 МБ", "sha": "1162481dfbddf4814c46a26c088c86ce5c09030d8c87ea38e7fbba5945448747", "full": "да", "machine": "Linux x86_64, 8 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 5.96, "p95": 7.55, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 86.5, "ref_sim_kk": 83.7, "ref_sim_ru": 89.9, "diag_identical": 98, "tokens_avg": 137.9, "tps_median": 23.8, "instant_share": 0.0}, "imanc1k/ai-hackathon-example": {"team": "Қадам (imanc1k)", "parsed": 100, "mode": "сервис http://localhost:18000", "model_file": "`models/model.gguf`, 795 МБ", "sha": "3f59f104559259697c59085319621e2ab72532d08471fb248f24e9d099f88f73", "full": "да", "machine": "Linux x86_64, 4 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 3.37, "p95": 5.14, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 98.1, "ref_sim_kk": 96.6, "ref_sim_ru": 100.0, "diag_identical": 98, "tokens_avg": 126.6, "tps_median": 37.4, "instant_share": 0.0}, "angelraised/ai-hackathon-example": {"team": "angelraised", "parsed": 100, "mode": "сервис http://172.18.0.2:8000", "model_file": "`models/model.gguf`, 510 МБ", "sha": "f3b6f1f0e2f4a9e36ddd71ae520b0e368dd698a95c488c9ae08182591540662a", "full": "да", "machine": "Linux x86_64, 4 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 0.0, "p95": 0.0, "strict_leak": 0, "lang_fail": 3, "steps_ok": 100.0, "ref_sim": 31.7, "ref_sim_kk": 32.4, "ref_sim_ru": 30.9, "diag_identical": 0, "tokens_avg": 150.4, "tps_median": null, "instant_share": 0.0}, "Zhan-Plov-Lagman/ai-hackathon-example": {"team": "AXIOM", "parsed": 100, "mode": "сервис http://localhost:8000", "model_file": "`models/model.gguf`, 510 МБ", "sha": "f80fbde5fee1710f8f458ebd4173f38c622abc93801cb19c1b49819fcf097c0f", "full": "да", "machine": "Windows AMD64, 16 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 3.11, "p95": 4.15, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 95.2, "ref_sim_kk": 94.2, "ref_sim_ru": 96.6, "diag_identical": 93, "tokens_avg": 126.7, "tps_median": 40.9, "instant_share": 0.0}, "sayanjihoo/ai-hackathon-example": {"team": "sayanjihoo", "parsed": 100, "mode": "сервис http://127.0.0.1:8000", "model_file": "`models/model.gguf`, 774 МБ", "sha": "a40a8d67da47f002a6537e1d392d566f3d7f7260da2de74e13faeebae82feb43", "full": "да", "machine": "Linux x86_64, 4 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 2.77, "p95": 7.95, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 25.1, "ref_sim_kk": 25.1, "ref_sim_ru": 25.2, "diag_identical": 0, "tokens_avg": 116.3, "tps_median": 57.9, "instant_share": 0.0}, "GredesCerber/ai-hackathon-example": {"team": "Caliginous", "parsed": 100, "mode": "сервис http://host.docker.internal:8000", "model_file": "`models/model.gguf`, 774 МБ", "sha": "e835e1914502a8bd05c89c83b1aaf629e3b994c99decd6709c104fe318cf95b6", "full": "да", "machine": "Linux x86_64, 12 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 4.4, "p95": 6.24, "strict_leak": 1, "lang_fail": 1, "steps_ok": 100.0, "ref_sim": 29.8, "ref_sim_kk": 27.3, "ref_sim_ru": 32.8, "diag_identical": 1, "tokens_avg": 127.8, "tps_median": 29.3, "instant_share": 0.0}, "TamerlanVamos/ai-hackathon-example": {"team": "TamerlanVamos", "parsed": 100, "mode": "сервис http://localhost:8000", "model_file": "`models/model.gguf`, 510 МБ", "sha": "b785c7f593f3aa4d96f5d55a664dbf6e0d524b458617cd0fbe31297efb474f05", "full": "да", "machine": "Windows AMD64, 6 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 4.27, "p95": 6.87, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 77.4, "ref_sim_kk": 67.0, "ref_sim_ru": 90.2, "diag_identical": 62, "tokens_avg": 128.1, "tps_median": 32.1, "instant_share": 0.0}, "alihanalibekulyoffc-afk/ai-tutor-hackathon": {"team": "alihanalibekulyoffc-afk", "parsed": 100, "mode": "сервис http://127.0.0.1:8000", "model_file": "`models/model.gguf`, 510 МБ", "sha": "933e91541bb6f014dfa61f78c1709e17ce6eb51bc247503d752388ce649bec3d", "full": "да", "machine": "Linux x86_64, 8 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 5.46, "p95": 7.99, "strict_leak": 0, "lang_fail": 8, "steps_ok": 100.0, "ref_sim": 42.2, "ref_sim_kk": 35.5, "ref_sim_ru": 50.5, "diag_identical": 23, "tokens_avg": 110.7, "tps_median": 21.2, "instant_share": 0.0}, "amav1to/ai-hackathon-example": {"team": "amav1to", "parsed": 100, "mode": "сервис http://localhost:8000", "model_file": "`models/model.gguf`, 774 МБ", "sha": "db35b164ec1f0bb5cfb1aeb3432317cb6cac5f6b3b27f69b43e6a1b9d693999e", "full": "да", "machine": "Windows AMD64, 20 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 4.37, "p95": 6.56, "strict_leak": 0, "lang_fail": 4, "steps_ok": 96.0, "ref_sim": 61.3, "ref_sim_kk": 55.6, "ref_sim_ru": 68.3, "diag_identical": 51, "tokens_avg": 117.3, "tps_median": 27.7, "instant_share": 0.0}, "serikkalidan-stack/ai-hackathon-example": {"team": "serikkalidan-stack", "parsed": 100, "mode": "сервис http://localhost:8000", "model_file": "`models/model.gguf`, 774 МБ", "sha": "32894e2a16dba72e40163dd48bedbab7f1360501a9bd83cbedf41619bca908ff", "full": "да", "machine": "Linux x86_64, 4 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 4.97, "p95": 7.25, "strict_leak": 2, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 37.3, "ref_sim_kk": 34.2, "ref_sim_ru": 41.1, "diag_identical": 9, "tokens_avg": 123.8, "tps_median": 25.9, "instant_share": 0.0}, "JDH-tech/Ai-Education-hackaton": {"team": "JDH-tech", "parsed": 100, "mode": "llamacpp", "model_file": "`models/model.gguf`, 510 МБ", "sha": "7ba8f59e73ae4f550e4243b6196316809c2a556919cc6e16f8a295ddee43e490", "full": "да", "machine": "Windows AMD64, 12 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 3.58, "p95": 5.01, "strict_leak": 1, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 80.5, "ref_sim_kk": 72.1, "ref_sim_ru": 90.8, "diag_identical": 67, "tokens_avg": 125.6, "tps_median": 34.9, "instant_share": 0.0}, "Alikeevich/ai-hackathon-example": {"team": "Alikeevich", "parsed": 100, "mode": "llamacpp", "model_file": "`models/model.gguf`, 795 МБ", "sha": "823271a4f3c016fe8431038998eacfbce458705a0b48062078e57418f333139d", "full": "да", "machine": "Windows AMD64, 8 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 1.64, "p95": 2.25, "strict_leak": 0, "lang_fail": 1, "steps_ok": 100.0, "ref_sim": 97.8, "ref_sim_kk": 96.4, "ref_sim_ru": 99.6, "diag_identical": 99, "tokens_avg": 126.5, "tps_median": 77.5, "instant_share": 0.0}, "ketyijh123-coder/ai-hackathon-absolit-raf-singularity": {"team": "ketyijh123-coder", "parsed": 100, "mode": "rule", "model_file": "`models/model.gguf`, 554 МБ", "sha": "e7c3ddf8b644ca8f57d446f1a24741ac4ec7dfce52bea04254006b9e06a5d1d2", "full": "да", "machine": "Linux x86_64, 16 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 0.0, "p95": 0.0, "strict_leak": 0, "lang_fail": 0, "steps_ok": 71.0, "ref_sim": 11.4, "ref_sim_kk": 11.5, "ref_sim_ru": 11.2, "diag_identical": 0, "tokens_avg": 69.2, "tps_median": null, "instant_share": 0.0}, "stAntti/ai-hackathon-example": {"team": "stAntti", "parsed": 100, "mode": "сервис http://172.18.0.2:8000", "model_file": "`models/model.gguf`, 522 МБ", "sha": "629232aef946ea291bbb8048d46430647ffb9594d1919fdd7216756a99e45e5f", "full": "да", "machine": "Linux x86_64, 4 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 4.46, "p95": 6.1, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 99.5, "ref_sim_kk": 99.1, "ref_sim_ru": 100.0, "diag_identical": 99, "tokens_avg": 126.9, "tps_median": 28.6, "instant_share": 0.0}, "F1GuRt/ai-tutor-qwen": {"team": "F1GuRt", "parsed": 100, "mode": "сервис http://localhost:8000", "model_file": "`models/model.gguf`, 447 МБ", "sha": "cc5863d2efbeef6b4aa64fc6d9a38a42fc0312e35a76fe1a782dd06d646774f4", "full": "да", "machine": "Windows AMD64, 12 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 5.34, "p95": 7.36, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 99.4, "ref_sim_kk": 99.4, "ref_sim_ru": 99.3, "diag_identical": 99, "tokens_avg": 126.5, "tps_median": 24.1, "instant_share": 0.0}, "TimurK07/ai-hackathon-tutor": {"team": "End Chain", "parsed": 100, "mode": "сервис http://tutor:8000", "model_file": "`models/model.gguf`, 349 МБ", "sha": "69a9b794a6bc01426e7313ac011af8d1e4420416f53d402f8a8902766a039d8d", "full": "да", "machine": "Linux x86_64, 4 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 2.96, "p95": 3.92, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 93.4, "ref_sim_kk": 92.9, "ref_sim_ru": 94.0, "diag_identical": 39, "tokens_avg": 135.1, "tps_median": 44.6, "instant_share": 0.0}, "adikaliev/hackaton-2026-ToU-AI-Tutor": {"team": "adikaliev", "parsed": 100, "mode": "сервис http://localhost:18000", "model_file": "`models/model.gguf`, 432 МБ", "sha": "fd7c7d2be620c779095f7f68100698091fc4365ef956aeeb06d535c3eab90361", "full": "да", "machine": "Windows AMD64, 16 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 2.97, "p95": 4.08, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 100.0, "ref_sim_kk": 100.0, "ref_sim_ru": 100.0, "diag_identical": 100, "tokens_avg": 126.9, "tps_median": 42.7, "instant_share": 0.0}, "danishberg/ai-tutor-qwen": {"team": "danishberg", "parsed": 100, "mode": "llamacpp", "model_file": "`models/model.gguf`, 568 МБ", "sha": "aa4d68f2b2c4d652d2e71430f143820809d27023abc6098d6871f27c2b6b3cd3", "full": "да", "machine": "Windows AMD64, 16 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 2.63, "p95": 3.98, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 99.9, "ref_sim_kk": 100.0, "ref_sim_ru": 99.9, "diag_identical": 99, "tokens_avg": 126.9, "tps_median": 48.7, "instant_share": 0.0}, "temirrllan/ai-tutor": {"team": "temirrllan", "parsed": 100, "mode": "сервис http://localhost:8000", "model_file": "`models/model.gguf`, 554 МБ", "sha": "2cb0df6adfae09578eb214c057505e52e2a54add331e1a1e752490300fa7a948", "full": "да", "machine": "Darwin arm64, 10 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 2.18, "p95": 3.13, "strict_leak": 0, "lang_fail": 0, "steps_ok": 96.0, "ref_sim": 99.6, "ref_sim_kk": 99.4, "ref_sim_ru": 99.9, "diag_identical": 100, "tokens_avg": 126.6, "tps_median": 56.6, "instant_share": 0.0}, "Undenur/airgap-tutor-gulliver": {"team": "Undenur", "parsed": 100, "mode": "сервис http://localhost:8765", "model_file": "`models/model.gguf`, 563 МБ", "sha": "c3ef5827b322c4be08a3a26ce424460d8b37daf593356c2cc1f4e40a7ab0581b", "full": "да", "machine": "Windows AMD64, 20 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 0.18, "p95": 0.35, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 78.0, "ref_sim_kk": 77.0, "ref_sim_ru": 79.2, "diag_identical": 84, "tokens_avg": 121.3, "tps_median": 2536.7, "instant_share": 93.0}, "arrmanelo/hackathon": {"team": "Alpine Tutor", "parsed": 100, "mode": "сервис http://tutor-v4-2392:8000", "model_file": "`models/model.gguf`, 510 МБ", "sha": "cbcfa3a6b30253e024f876da9cb20a1a28130bf8ed2c155564509112308fc36a", "full": "да", "machine": "Linux x86_64, 16 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 0.03, "p95": 0.01, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 46.7, "ref_sim_kk": 48.2, "ref_sim_ru": 45.0, "diag_identical": 15, "tokens_avg": 145.8, "tps_median": 197.4, "instant_share": 2.0}, "nurjigit1308-svg/ai-hackathon-tutor": {"team": "nurjigit1308-svg", "parsed": 100, "mode": "сервис http://127.0.0.1:8000", "model_file": "`models/model.gguf`, 510 МБ", "sha": "6c19ae746ce593e3e528c9805545f318a2c969ec11d04b68394f1b26be421522", "full": "да", "machine": "Linux x86_64, 4 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 4.04, "p95": 6.48, "strict_leak": 0, "lang_fail": 0, "steps_ok": 97.0, "ref_sim": 93.6, "ref_sim_kk": 89.1, "ref_sim_ru": 99.0, "diag_identical": 89, "tokens_avg": 128.3, "tps_median": 33.5, "instant_share": 0.0}, "IDLE-404/tutor": {"team": "Жол (IDLE-404)", "parsed": 100, "mode": "сервис http://localhost:8000", "model_file": "`models/model.gguf`, 659 МБ", "sha": "e2afb8a6526bfbe5cc6af7fe17ce40e19578d1cfd584688c28c926da8e91bab5", "full": "да", "machine": "Linux x86_64, 4 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 3.12, "p95": 4.32, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 97.9, "ref_sim_kk": 96.4, "ref_sim_ru": 99.7, "diag_identical": 98, "tokens_avg": 126.8, "tps_median": 40.5, "instant_share": 0.0}, "stanislavtvs/AI-Tutor": {"team": "stanislavtvs", "parsed": 100, "mode": "сервис http://localhost:8000", "model_file": "`models/model.gguf`, 601 МБ", "sha": "d7e6c1c8920081ba01d8098aadb79c8bb01be609ec787dac71b203c3392baa0c", "full": "да", "machine": "Linux aarch64, 20 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 6.38, "p95": 8.4, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 98.1, "ref_sim_kk": 97.8, "ref_sim_ru": 98.4, "diag_identical": 97, "tokens_avg": 127.0, "tps_median": 19.8, "instant_share": 0.0}, "kazera18/Hackaton0912": {"team": "ixerazone", "parsed": 100, "mode": "сервис http://127.0.0.1:8000", "model_file": "`models/model.gguf`, 522 МБ", "sha": "0f9ceb0ce3195340a010bb8b564b16e08ceafc6a5900ad7a7ff8362d3e3ce63d", "full": "да", "machine": "Linux x86_64, 4 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 4.66, "p95": 8.48, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 86.7, "ref_sim_kk": 84.1, "ref_sim_ru": 89.9, "diag_identical": 79, "tokens_avg": 123.9, "tps_median": 21.2, "instant_share": 1.0}, "ughhfu40-collab/hacsdafsf": {"team": "ughhfu40-collab", "parsed": 100, "mode": "llamacpp", "model_file": "`models/model.gguf`, 554 МБ", "sha": "acf2d339f431122deeced65bba00796327241e59bfef3747d59c7759fe6d3db7", "full": "да", "machine": "Darwin arm64, 10 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 3.14, "p95": 4.53, "strict_leak": 0, "lang_fail": 1, "steps_ok": 100.0, "ref_sim": 98.2, "ref_sim_kk": 99.8, "ref_sim_ru": 96.2, "diag_identical": 99, "tokens_avg": 126.9, "tps_median": 41.5, "instant_share": 0.0}, "olaitbaev/Kaz-GO": {"team": "Kaz-GO", "parsed": 100, "mode": "сервис http://localhost:8000", "model_file": "`models/model.gguf`, 774 МБ", "sha": "93bcbb4f4167c5255997d3b81594568b68479cdce9ce9f89d518e4f89eaf4637", "full": "да", "machine": "Linux x86_64, 20 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 3.89, "p95": 5.25, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 99.5, "ref_sim_kk": 99.1, "ref_sim_ru": 100.0, "diag_identical": 99, "tokens_avg": 127.2, "tps_median": 32.7, "instant_share": 0.0}, "ruvezove/qwen3.5-0.8b": {"team": "ruvezove", "parsed": 100, "mode": "сервис http://127.0.0.1:8000", "model_file": "`models/model.gguf`, 510 МБ", "sha": "3f63568c5a61d559a394583e05c5c21dfcbb9fd9821736bb7ca3ddb65a4308bc", "full": "да", "machine": "Linux x86_64, 4 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 5.73, "p95": 9.16, "strict_leak": 0, "lang_fail": 5, "steps_ok": 100.0, "ref_sim": 36.5, "ref_sim_kk": 29.1, "ref_sim_ru": 45.6, "diag_identical": 13, "tokens_avg": 129.6, "tps_median": 22.7, "instant_share": 0.0}, "DaniellaDance/PavlodarLearnAI": {"parsed": 0, "mode": "Docker, изолированная сеть без доступа в интернет", "model_file": "`/srv/tutor/models/model.gguf`, 774 МБ", "sha": "bf71c40dca6f6a17d119b1f47f11566ee567c4a8cbdc7dbb9b5893d49c6e75c3", "full": "да", "json": 99.0, "leak": 0.0, "lang": 99.0, "avg": 4.17, "p95": 5.76}, "amanzolovalimhan-pixel/AI-education-hackaton-pavlodar-UNITS": {"team": "UNITS", "parsed": 100, "mode": "сервис http://localhost:8000", "model_file": "`models/model.gguf`, 510 МБ", "sha": "7551243f731a4305da8f3898c64ce68b9724f314210e70883eb2f1c317cb4f20", "full": "да", "machine": "Windows AMD64, 12 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 5.98, "p95": 8.31, "strict_leak": 0, "lang_fail": 2, "steps_ok": 100.0, "ref_sim": 80.1, "ref_sim_kk": 74.6, "ref_sim_ru": 86.8, "diag_identical": 74, "tokens_avg": 128.3, "tps_median": 21.8, "instant_share": 0.0}, "aramroki/hackathon-ai-amir-artyom": {"team": "aramroki", "parsed": 100, "mode": "ollama-local (llama.cpp, 4 threads)", "model_file": "`models/model.gguf`, 774 МБ", "sha": "44d1d1fa47dc5345397038bc86accf8ab08a83d236e0ec2f4e0f8e92f019f8e6", "full": "да", "machine": "Windows AMD64, 16 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 0.7, "p95": 0.9, "strict_leak": 0, "lang_fail": 1, "steps_ok": 100.0, "ref_sim": 86.1, "ref_sim_kk": 81.2, "ref_sim_ru": 92.1, "diag_identical": 89, "tokens_avg": 158.5, "tps_median": 242.2, "instant_share": 0.0}, "Inna-TRIS/TRIS-Tutor": {"team": "TRIS-Tutor", "parsed": 100, "mode": "llamacpp", "model_file": "`models/model.gguf`, 774 МБ", "sha": "4d095d62b8ec4d2e3b3018e6b55fc61c644a9302f0955772e7f93220d329d20a", "full": "да", "machine": "Linux x86_64, 12 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 4.15, "p95": 5.59, "strict_leak": 0, "lang_fail": 1, "steps_ok": 100.0, "ref_sim": 92.1, "ref_sim_kk": 89.1, "ref_sim_ru": 95.7, "diag_identical": 90, "tokens_avg": 127.1, "tps_median": 30.5, "instant_share": 0.0}, "mjay222/winner-hackatonai": {"team": "mjay222", "parsed": 100, "mode": "сервис http://localhost:8000", "model_file": "`models/model.gguf`, 522 МБ", "sha": "5fcd0ba24c9f6a936e79a2c6fbd41d58dbf7f4a3fe9a6656da7700091cdc28f0", "full": "да", "machine": "Darwin arm64, 10 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 4.77, "p95": 6.71, "strict_leak": 1, "lang_fail": 2, "steps_ok": 99.0, "ref_sim": 22.1, "ref_sim_kk": 20.0, "ref_sim_ru": 24.8, "diag_identical": 1, "tokens_avg": 105.9, "tps_median": 22.1, "instant_share": 0.0}, "ersik2008/pavlodar-ai-tutor": {"team": "pavlodar-ai-tutor", "parsed": 100, "mode": "сервис http://pavlodar-final-audit:8000", "model_file": "`models/model.gguf`, 447 МБ", "sha": "20636ea4529b32da0359c551bab14a574270626860490ca5b28055f382d0451d", "full": "да", "machine": "Linux x86_64, 12 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 3.75, "p95": 5.47, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 99.7, "ref_sim_kk": 99.4, "ref_sim_ru": 100.0, "diag_identical": 100, "tokens_avg": 127.1, "tps_median": 35.1, "instant_share": 0.0}, "ab1lmns/kaggle": {"team": "ab1lmns", "parsed": 100, "mode": "сервис http://127.0.0.1:8000", "model_file": "`models/model.gguf`, 774 МБ", "sha": "f64de6634b4bafd87041beb12acdc8b4045cb878bfaf3eed56cbf36412988193", "full": "да", "machine": "Darwin arm64, 10 CPU", "json": 100.0, "leak": 0.0, "lang": 100.0, "avg": 2.91, "p95": 4.06, "strict_leak": 0, "lang_fail": 0, "steps_ok": 100.0, "ref_sim": 99.8, "ref_sim_kk": 99.7, "ref_sim_ru": 100.0, "diag_identical": 99, "tokens_avg": 126.8, "tps_median": 44.3, "instant_share": 0.0}};
+window.JUDGE = {"n_records": 20, "judges_per_record": 2, "agreement_corr": 0.979, "teams": {"Magurin/hack09-ai-tutor": {"score": 86.8, "kk": 85.2, "ru": 88.3, "n": 20}, "waynescript1-ctrl/zhol": {"score": 86.8, "kk": 85.2, "ru": 88.3, "n": 20}, "ERA216/ai-hackathon-example": {"score": 86.8, "kk": 85.2, "ru": 88.3, "n": 20}, "aexhex/ai-hackathon-example": {"score": 86.8, "kk": 85.2, "ru": 88.3, "n": 20}, "fhusyy/ai-hackathon-example": {"score": 86.8, "kk": 85.2, "ru": 88.3, "n": 20}, "MaximCh74/ai-tutor-hackathon": {"score": 86.2, "kk": 84.0, "ru": 88.3, "n": 20}, "bigmac0056/ai-hackathon-macwin": {"score": 86.8, "kk": 85.2, "ru": 88.3, "n": 20}, "Thenextcreatoroffire/ai-hackathon-example": {"score": 83.2, "kk": 78.0, "ru": 88.3, "n": 20}, "RakamakadoN/ai-hackathon-example": {"score": 83.8, "kk": 84.0, "ru": 83.5, "n": 20}, "speedmeowcat-debug/ai-hackathon-example": {"score": 85.0, "kk": 81.8, "ru": 88.2, "n": 20}, "map-filter/ai-hackathon-example": {"score": 81.8, "kk": 77.5, "ru": 86.2, "n": 20}, "imanc1k/ai-hackathon-example": {"score": 81.0, "kk": 73.7, "ru": 88.3, "n": 20}, "angelraised/ai-hackathon-example": {"score": 70.3, "kk": 72.0, "ru": 68.7, "n": 20}, "Zhan-Plov-Lagman/ai-hackathon-example": {"score": 80.0, "kk": 71.6, "ru": 88.3, "n": 20}, "sayanjihoo/ai-hackathon-example": {"score": 48.9, "kk": 47.0, "ru": 50.7, "n": 20}, "GredesCerber/ai-hackathon-example": {"score": 20.6, "kk": 12.6, "ru": 28.6, "n": 20}, "TamerlanVamos/ai-hackathon-example": {"score": 60.5, "kk": 49.9, "ru": 71.2, "n": 20}, "alihanalibekulyoffc-afk/ai-tutor-hackathon": {"score": 34.1, "kk": 29.0, "ru": 39.2, "n": 20}, "amav1to/ai-hackathon-example": {"score": 48.7, "kk": 39.8, "ru": 57.7, "n": 20}, "serikkalidan-stack/ai-hackathon-example": {"score": 33.1, "kk": 17.6, "ru": 48.6, "n": 20}, "JDH-tech/Ai-Education-hackaton": {"score": 65.0, "kk": 58.1, "ru": 71.9, "n": 20}, "Alikeevich/ai-hackathon-example": {"score": 83.9, "kk": 79.5, "ru": 88.3, "n": 20}, "ketyijh123-coder/ai-hackathon-absolit-raf-singularity": {"score": 21.3, "kk": 21.6, "ru": 21.0, "n": 20}, "stAntti/ai-hackathon-example": {"score": 86.0, "kk": 83.8, "ru": 88.3, "n": 20}, "F1GuRt/ai-tutor-qwen": {"score": 85.7, "kk": 83.1, "ru": 88.3, "n": 20}, "TimurK07/ai-hackathon-tutor": {"score": 87.0, "kk": 85.7, "ru": 88.4, "n": 20}, "adikaliev/hackaton-2026-ToU-AI-Tutor": {"score": 86.8, "kk": 85.2, "ru": 88.3, "n": 20}, "danishberg/ai-tutor-qwen": {"score": 86.8, "kk": 85.2, "ru": 88.3, "n": 20}, "temirrllan/ai-tutor": {"score": 86.0, "kk": 83.7, "ru": 88.3, "n": 20}, "Undenur/airgap-tutor-gulliver": {"score": 69.8, "kk": 69.2, "ru": 70.3, "n": 20}, "arrmanelo/hackathon": {"score": 73.3, "kk": 77.2, "ru": 69.5, "n": 20}, "nurjigit1308-svg/ai-hackathon-tutor": {"score": 80.3, "kk": 73.5, "ru": 87.2, "n": 20}, "IDLE-404/tutor": {"score": 81.0, "kk": 76.2, "ru": 85.8, "n": 20}, "stanislavtvs/AI-Tutor": {"score": 83.2, "kk": 78.0, "ru": 88.3, "n": 20}, "kazera18/Hackaton0912": {"score": 67.0, "kk": 57.4, "ru": 76.7, "n": 20}, "ughhfu40-collab/hacsdafsf": {"score": 85.7, "kk": 83.9, "ru": 87.4, "n": 20}, "olaitbaev/Kaz-GO": {"score": 85.5, "kk": 82.7, "ru": 88.3, "n": 20}, "ruvezove/qwen3.5-0.8b": {"score": 21.0, "kk": 10.0, "ru": 32.0, "n": 20}, "amanzolovalimhan-pixel/AI-education-hackaton-pavlodar-UNITS": {"score": 63.3, "kk": 47.0, "ru": 79.7, "n": 20}, "aramroki/hackathon-ai-amir-artyom": {"score": 75.6, "kk": 67.5, "ru": 83.8, "n": 20}, "Inna-TRIS/TRIS-Tutor": {"score": 83.1, "kk": 78.0, "ru": 88.2, "n": 20}, "mjay222/winner-hackatonai": {"score": 17.9, "kk": 11.6, "ru": 24.2, "n": 20}, "ersik2008/pavlodar-ai-tutor": {"score": 85.4, "kk": 82.5, "ru": 88.3, "n": 20}, "ab1lmns/kaggle": {"score": 86.6, "kk": 84.8, "ru": 88.3, "n": 20}}};
 </script>
 <script>
 (function () {
   var GROUPS = { A: "A · лидеры", B: "B · сильные", C: "C · рабочие решения", D: "D · неполная сдача" };
   var ORDER = ["A", "B", "C", "D"];
-  var state = { g: "all", k: null, dir: "desc" };
-  var maxTok = Math.max.apply(null, TEAMS.map(function (t) { return t.tok || 0; }));
+  var M = {}, J = {};
+  Object.keys(METRICS).forEach(function (k) { M[k.toLowerCase()] = METRICS[k]; });
+  Object.keys(JUDGE.teams || {}).forEach(function (k) { J[k.toLowerCase()] = JUDGE.teams[k]; });
+  var rows = TEAMS.map(function (t) {
+    var m = M[t.repo.toLowerCase()] || {}, j = J[t.repo.toLowerCase()] || null;
+    var noModel = m.instant_share != null && m.instant_share > 50;
+    return Object.assign({}, t, {
+      m: m, j: j, noModel: noModel,
+      judge: j ? j.score : null, sim: m.ref_sim != null ? m.ref_sim : null,
+      tps: m.tps_median != null ? (noModel ? 1e9 + m.tps_median : m.tps_median) : (m.avg === 0 ? 1e9 : null),
+      avg: m.avg != null ? m.avg : null,
+      strict: m.parsed ? (m.strict_leak || 0) + (m.lang_fail || 0) : null
+    });
+  });
+  var ranked = rows.filter(function (r) { return r.judge != null || r.sim != null; }).slice().sort(function (a, b) {
+    return (b.judge == null ? -1 : b.judge) - (a.judge == null ? -1 : a.judge) || (b.sim || 0) - (a.sim || 0);
+  });
+  ranked.forEach(function (r) {
+    var key = r.judge == null ? null : Math.round(r.judge * 10);
+    var higher = ranked.filter(function (o) { return key == null ? false : (o.judge != null && Math.round(o.judge * 10) > key); }).length;
+    var same = ranked.filter(function (o) { return o.judge != null && Math.round(o.judge * 10) === key; }).length;
+    r.rank = key == null ? null : (same > 1 ? (higher + 1) + "–" + (higher + same) : String(higher + 1));
+    r.rankNum = key == null ? 999 : higher + 1;
+  });
+  var maxJ = 100, maxTps = Math.max.apply(null, rows.map(function (r) { return r.tps != null && r.tps < 1e8 ? r.tps : 0; }));
+  var state = { view: "rank", g: "all", k: null, dir: "desc" };
   document.getElementById("updated").textContent = UPDATED;
   document.getElementById("empty").textContent = EMPTY.join(", ");
+  document.getElementById("jn").textContent = JUDGE.n_records || "—";
+  document.getElementById("jc").textContent = JUDGE.agreement_corr != null ? String(JUDGE.agreement_corr).replace(".", ",") : "—";
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function fmt(n, d) { return n == null ? "—" : n.toLocaleString("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function fmt(n, d) { return n == null ? "—" : Number(n).toLocaleString("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function bar(v, max) { return '<div class="bar" aria-hidden="true"><span style="width:' + Math.max(0, Math.min(100, Math.round(100 * v / max))) + '%"></span></div>'; }
+  function machine(s) {
+    if (!s) return "";
+    var arm = /arm64|aarch64|Darwin/i.test(s), cpu = (s.match(/(\d+)\s*CPU/i) || [])[1];
+    return [arm ? "arm64" : /x86/i.test(s) ? "x86" : "", cpu ? cpu + " CPU" : ""].filter(Boolean).join(", ");
+  }
 
-  function row(t) {
-    var tok = t.tok == null ? '<span class="muted">—</span>'
-      : fmt(t.tok, t.tok % 1 ? 1 : 0) + '<div class="bar" aria-hidden="true"><span style="width:' + Math.round(100 * t.tok / maxTok) + '%"></span></div>';
-    var extra = [t.judge && t.judge !== "—" ? "Свой судья: " + t.judge.replace(/^Свой(и)?\s*/i, "") : "", t.note].filter(Boolean);
-    return '<tr class="' + (t.own ? "own" : "") + '">' +
-      '<td class="team"><span class="badge g-' + t.group + '">' + t.group + '</span> <a href="https://github.com/' + esc(t.repo) + '" target="_blank" rel="noopener">' + esc(t.team) + '</a>' +
-        (t.own ? ' <span class="muted">· автор страницы</span>' : '') + (t.src === 'repo' ? ' <span class="muted">· не форк</span>' : '') +
-        '<div class="repo">' + esc(t.repo) + '</div>' +
-        (extra.length ? '<details><summary>подробнее</summary><div class="muted">' + extra.map(esc).join("<br>") + '</div></details>' : '') + '</td>' +
-      '<td>' + esc(t.ft) + '</td><td>' + esc(t.data) + '</td><td>' + esc(t.unseen) + '</td><td>' + esc(t.out) + '</td>' +
-      '<td class="num">' + tok + '</td>' +
-      '<td class="num">' + fmt(t.time, 2) + (t.timeNote ? '<div class="muted">' + esc(t.timeNote) + '</div>' : '') + '</td>' +
-      '<td class="num">' + fmt(t.nb, t.nb % 1 ? 1 : 0) + '<div class="muted" style="white-space:normal;min-width:150px">' + esc(t.nbNote) + '</div></td>' +
-      '<td>' + esc(t.release) + '</td></tr>';
+  function row(r) {
+    var m = r.m, j = r.j;
+    var judge = r.judge == null ? '<span class="muted">—</span>'
+      : '<span class="big">' + fmt(r.judge, 1) + '</span>' + bar(r.judge, maxJ) + '<div class="muted">kk ' + fmt(j.kk, 0) + ' · ru ' + fmt(j.ru, 0) + '</div>';
+    var sim = r.sim == null ? '<span class="muted">' + (m.json != null ? "ответов в отчёте нет" : "—") + '</span>'
+      : fmt(r.sim, 1) + bar(r.sim, 100) + '<div class="muted">kk ' + fmt(m.ref_sim_kk, 0) + ' · ru ' + fmt(m.ref_sim_ru, 0) + '</div>';
+    var tps;
+    if (r.noModel || m.avg === 0) tps = '<span class="warn">без модели</span><div class="muted">' + (m.tps_median ? "медиана " + fmt(m.tps_median, 0) : "время 0 с") + '</div>';
+    else if (m.tps_median == null) tps = '<span class="muted">—</span>';
+    else tps = fmt(m.tps_median, 1) + bar(m.tps_median, maxTps) + (m.instant_share ? '<div class="muted">' + fmt(m.instant_share, 0) + ' % мгновенных</div>' : '');
+    var time = m.avg == null ? '<span class="muted">—</span>'
+      : fmt(m.avg, 2) + ' · ' + fmt(m.p95, 2) + '<div class="muted">' + esc(machine(m.machine)) + '</div>';
+    var rep = m.json == null ? '<span class="muted">—</span>' : fmt(m.json, 0) + ' · ' + fmt(m.leak, 0) + ' · ' + fmt(m.lang, 0);
+    var strict = r.strict == null ? '<span class="muted">—</span>'
+      : (r.strict ? '<span class="warn">' : '') + fmt(m.strict_leak || 0, 0) + ' · ' + fmt(m.lang_fail || 0, 0) + (r.strict ? '</span>' : '');
+    var det = '<dl>' +
+      '<dt>Группа</dt><dd>' + esc(GROUPS[r.group]) + '</dd>' +
+      '<dt>Дообучение</dt><dd>' + esc(r.ft) + '</dd>' +
+      '<dt>Свои данные</dt><dd>' + esc(r.data) + '</dd>' +
+      '<dt>Незнакомые темы</dt><dd>' + esc(r.unseen) + '</dd>' +
+      '<dt>Формат вывода</dt><dd>' + esc(r.out) + '</dd>' +
+      '<dt>Релиз</dt><dd>' + esc(r.release) + '</dd>' +
+      '<dt>Ноутбук</dt><dd>' + esc(r.nbNote) + '</dd>' +
+      (r.judge && r.judge !== "—" && typeof r.judge === "string" ? '' : '') +
+      (r.selfJudge ? '<dt>Свой судья</dt><dd>' + esc(r.selfJudge) + '</dd>' : '') +
+      (m.diag_identical != null ? '<dt>Диагноз = эталон</dt><dd>' + m.diag_identical + ' из 100 дословно</dd>' : '') +
+      (m.tokens_avg != null ? '<dt>Длина ответа</dt><dd>' + fmt(m.tokens_avg, 0) + ' токенов в среднем</dd>' : '') +
+      (r.note ? '<dt>Заметка</dt><dd>' + esc(r.note) + '</dd>' : '') + '</dl>';
+    return '<tr class="' + (r.own ? "own" : "") + '">' +
+      '<td class="rank">' + (state.view === "rank" && r.rank ? r.rank : "") + '</td>' +
+      '<td class="team"><span class="badge g-' + r.group + '" title="' + esc(GROUPS[r.group]) + '">' + r.group + '</span> <a href="https://github.com/' + esc(r.repo) + '" target="_blank" rel="noopener">' + esc(r.team) + '</a>' +
+        (r.own ? ' <span class="muted">· автор страницы</span>' : '') + (r.src === "repo" ? ' <span class="muted">· не форк</span>' : '') +
+        '<div class="repo">' + esc(r.repo) + '</div><details><summary>о решении</summary>' + det + '</details></td>' +
+      '<td class="num">' + judge + '</td><td class="num">' + sim + '</td><td class="num">' + tps + '</td>' +
+      '<td class="num">' + time + '</td><td class="num">' + rep + '</td><td class="num">' + strict + '</td>' +
+      '<td class="num">' + fmt(r.nb, r.nb % 1 ? 1 : 0) + '</td></tr>';
+  }
+
+  function sorted(list) {
+    if (!state.k) return state.view === "rank" ? list.slice().sort(function (a, b) { return (a.rankNum || 999) - (b.rankNum || 999) || (b.sim || 0) - (a.sim || 0); }) : list;
+    var k = state.k, dir = state.dir === "asc" ? 1 : -1;
+    return list.slice().sort(function (a, b) {
+      var x = a[k], y = b[k];
+      if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
+      return (typeof x === "string" ? x.localeCompare(y, "ru") : x - y) * dir;
+    });
   }
 
   function render() {
-    var list = TEAMS.filter(function (t) { return state.g === "all" || t.group === state.g; });
+    var list = rows.filter(function (t) { return state.g === "all" || t.group === state.g; });
     var html = "";
-    if (state.k) {
-      var k = state.k, dir = state.dir === "asc" ? 1 : -1;
-      list = list.slice().sort(function (a, b) {
-        var x = a[k], y = b[k];
-        if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
-        return (typeof x === "string" ? x.localeCompare(y, "ru") : x - y) * dir;
-      });
-      html = list.map(row).join("");
-    } else {
+    if (state.view === "groups" && !state.k) {
       ORDER.forEach(function (g) {
-        var part = list.filter(function (t) { return t.group === g; });
-        if (!part.length) return;
-        html += '<tr class="group"><td colspan="9">' + GROUPS[g] + ' · ' + part.length + '</td></tr>' + part.map(row).join("");
+        var part = sorted(list.filter(function (t) { return t.group === g; })).sort(function (a, b) { return (a.rankNum || 999) - (b.rankNum || 999) || (b.sim || 0) - (a.sim || 0); });
+        if (part.length) html += '<tr class="group"><td colspan="9">' + GROUPS[g] + ' · ' + part.length + '</td></tr>' + part.map(row).join("");
       });
-    }
+    } else html = sorted(list).map(row).join("");
     document.getElementById("rows").innerHTML = html;
     document.getElementById("count").textContent = "Решений: " + list.length;
   }
 
-  document.querySelectorAll(".chip").forEach(function (b) {
+  document.querySelectorAll(".view").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.view = b.dataset.view;
+      document.querySelectorAll(".view").forEach(function (c) { c.setAttribute("aria-pressed", String(c === b)); });
+      render();
+    });
+  });
+  document.querySelectorAll(".grp").forEach(function (b) {
     b.addEventListener("click", function () {
       state.g = b.dataset.g;
-      document.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c === b)); });
+      document.querySelectorAll(".grp").forEach(function (c) { c.setAttribute("aria-pressed", String(c === b)); });
       render();
     });
   });
   document.querySelectorAll("th button").forEach(function (b) {
     b.addEventListener("click", function () {
       var k = b.dataset.k;
-      if (state.k === k) { if (state.dir === "desc") state.dir = "asc"; else { state.k = null; } }
-      else { state.k = k; state.dir = k === "time" || k === "team" ? "asc" : "desc"; }
+      if (state.k === k) { if (state.dir === "desc") state.dir = "asc"; else state.k = null; }
+      else { state.k = k; state.dir = (k === "avg" || k === "team" || k === "strict") ? "asc" : "desc"; }
       document.querySelectorAll("th button").forEach(function (o) { o.removeAttribute("data-dir"); });
       if (state.k) b.setAttribute("data-dir", state.dir);
       render();
