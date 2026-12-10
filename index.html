@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Неофициальный лидерборд · AI for Education 2026</title>
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --line: #e4e4df;
+    --accent: #2f5fd0; --own: #eef3ff; --A: #1f7a4d; --B: #2f5fd0; --C: #8a6d1f; --D: #a03a3a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141413; --surface: #1d1d1b; --text: #ecece8; --muted: #9a9a93; --line: #2f2f2c;
+      --accent: #7fa2ff; --own: #1e2740; --A: #5fc493; --B: #7fa2ff; --C: #d9b65c; --D: #e07f7f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 1280px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .notice { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--C);
+    border-radius: 8px; padding: 12px 16px; margin: 0 0 20px; font-size: 14px; }
+  .notice p { margin: 4px 0; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
+  .chip { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px;
+    padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .chip:focus-visible, th button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .legend { color: var(--muted); font-size: 13px; margin-left: auto; }
+  .wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; min-width: 1100px; font-size: 13.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  th { position: sticky; top: 0; background: var(--surface); font-size: 12px; font-weight: 600; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; }
+  th button { all: unset; cursor: pointer; }
+  th button::after { content: " ↕"; opacity: 0.4; }
+  th button[data-dir="asc"]::after { content: " ↑"; opacity: 1; }
+  th button[data-dir="desc"]::after { content: " ↓"; opacity: 1; }
+  tr.group td { background: var(--bg); font-weight: 600; font-size: 13px; padding: 8px 12px; }
+  tr.own td { background: var(--own); }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .team a { color: var(--text); font-weight: 600; text-decoration: none; }
+  .team a:hover { text-decoration: underline; }
+  .repo { color: var(--muted); font-size: 12px; word-break: break-all; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 4px; padding: 1px 6px; color: #fff; }
+  .g-A { background: var(--A); } .g-B { background: var(--B); } .g-C { background: var(--C); } .g-D { background: var(--D); }
+  .muted { color: var(--muted); font-size: 12px; }
+  .bar { height: 6px; border-radius: 3px; background: var(--line); margin-top: 4px; width: 72px; }
+  .bar > span { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+  details { margin-top: 4px; } summary { cursor: pointer; color: var(--accent); font-size: 12px; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 24px; }
+  footer h2 { font-size: 15px; color: var(--text); margin: 20px 0 6px; }
+  footer ul { margin: 6px 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Неофициальный лидерборд решений AI for Education 2026</h1>
+  <p class="sub">Студенческий ИИ-хакатон: репетитор на Qwen3.5-0.8B, CPU, казахский и русский. Форки шаблона и отдельные репозитории. Состояние на <span id="updated"></span>.</p>
+
+  <div class="notice" role="note">
+    <p><strong>Это не результаты жюри.</strong> Группы составлены по открытым репозиториям, релизам и публичным Kaggle-ноутбукам. Закрытый набор задач и судья организаторов здесь не использовались.</p>
+    <p>Скорость и время ответа команды заявили сами и мерили на разных машинах, поэтому напрямую их сравнивать нельзя. Внутри группы порядок не отражает места.</p>
+  </div>
+
+  <div class="controls" role="group" aria-label="Фильтр по группе">
+    <button class="chip" data-g="all" aria-pressed="true">Все</button>
+    <button class="chip" data-g="A" aria-pressed="false">A · лидеры</button>
+    <button class="chip" data-g="B" aria-pressed="false">B · сильные</button>
+    <button class="chip" data-g="C" aria-pressed="false">C · рабочие</button>
+    <button class="chip" data-g="D" aria-pressed="false">D · неполная сдача</button>
+    <span class="legend" id="count"></span>
+  </div>
+
+  <div class="wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><button data-k="team">Команда</button></th>
+          <th>Дообучение</th>
+          <th>Свои данные</th>
+          <th>Незнакомые темы</th>
+          <th>Формат вывода</th>
+          <th><button data-k="tok">Ток/с*</button></th>
+          <th><button data-k="time">Время, с*</button></th>
+          <th><button data-k="nb">Ноутбук /6</button></th>
+          <th>Релиз</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    <p>* Заявлено командой (README или BENCH_REPORT), машины разные. «—» — данных нет.</p>
+    <h2>Как составлены группы</h2>
+    <ul>
+      <li><strong>A</strong> — полная сдача и сильная работа по качеству и/или скорости: синтетика на новые темы, поиск эталонов или ускорение (урезанный словарь, спекуляция).</li>
+      <li><strong>B</strong> — полная сдача, дообучение и заметная работа сверх шаблона, но меньше покрытие новых тем или ниже скорость.</li>
+      <li><strong>C</strong> — рабочее решение, близкое к шаблону: дообучение без своих данных или с небольшими данными.</li>
+      <li><strong>D</strong> — не хватает обязательного артефакта: релиза с model.gguf или завершённого Kaggle-ноутбука.</li>
+    </ul>
+    <p>Ноутбук /6 — экспертная оценка пункта ТЗ «Kaggle-ноутбук воспроизводит модель из образа». «SHA ✔» значит, что SHA-256 модели в логе Kaggle совпадает с файлом в релизе.</p>
+    <p>Форки без своих решений: <span id="empty"></span>. Не разобраны: hereismycodername/vom.it, ab1lmns/kaggle. Не решения или черновики: DaniellaDance/AI-PGU, aidarpavl/ai-tutor.</p>
+  </footer>
+</main>
+<script>
+// Данные собраны из публичных репозиториев, релизов GitHub и публичных Kaggle-ноутбуков по состоянию на 10.12.2026 23:59 (Астана).
+// tok — скорость, заявленная командой (ток/с), time — среднее время ответа на check.csv (с), nb — экспертная оценка пункта «ноутбук воспроизводит модель» (из 6).
+window.TEAMS = [
+  // A — лидеры
+  { team: "Magurin", repo: "Magurin/hack09-ai-tutor", group: "A", own: true,
+    ft: "LoRA r128, 2 эпохи", data: "6779 записей на 113 новых тем, пары перевода ru→kk", unseen: "Детектор новизны → шаблон по предмету",
+    out: "Компактный текст, JSON собирает код", tok: 39, time: 2.81, timeNote: "p95 3,93 с", judge: "Свои слепые судьи ≈88,9",
+    nb: 5, nbNote: "SHA модели = лог Kaggle; ноутбук не клонирует репозиторий", release: "v1.1 · Q4_K_S + imatrix · 494 МБ",
+    note: "Строгие проверки утечек (в т. ч. в других единицах) и языка по полям; повторы генерации; Kaggle-данные публичны" },
+  { team: "zhol", repo: "waynescript1-ctrl/zhol", group: "A",
+    ft: "LoRA r32, 1 эпоха", data: "764 записи синтетики от модели-учителя + эталон похожей задачи в промпте", unseen: "Модель без образца",
+    out: "JSON по схеме", tok: 52.3, time: 2.63, timeNote: "p95 3,71 с", judge: "Свой: 36,7 на новых темах",
+    nb: 4.5, nbNote: "Релиз обучен локально, SHA ≠ выход Kaggle", release: "v1.2 · Q4_0 + imatrix · словарь 58,7k · 337 МиБ",
+    note: "Веб-интерфейс ученика и учителя, видео, 4614 тестов; n-граммная спекуляция" },
+  { team: "ERA216", repo: "ERA216/ai-hackathon-example", group: "A",
+    ft: "LoRA r64, 3 эпохи", data: "Синтетика на 40 тем + 141 тема от Gemini", unseen: "Детектор новизны → общий шаблон",
+    out: "Компактный текст, JSON собирает код", tok: 64, time: 2.17, timeNote: "", judge: "Свой Gemini: 99,8 / 54,4 на новых",
+    nb: 6, nbNote: "SHA ✔, клонирует репозиторий", release: "Q4_K_M · словарь урезан до 33k",
+    note: "Архитектура ближе всех к Magurin; --cache-ram 0" },
+  { team: "aexhex", repo: "aexhex/ai-hackathon-example", group: "A",
+    ft: "LoRA r32, 3 эпохи", data: "1606 записей на 73 темы", unseen: "Модель",
+    out: "JSON по схеме", tok: 81.6, time: 1.57, timeNote: "", judge: "—",
+    nb: 6, nbNote: "SHA ✔, клонирует репозиторий", release: "Q5_K_M · словарь 81k · 427 МиБ",
+    note: "Самая высокая заявленная скорость; CI" },
+  { team: "fhusyy", repo: "fhusyy/ai-hackathon-example", group: "A",
+    ft: "LoRA r16, 1 эпоха", data: "Без синтетики; разбор похожей задачи в промпте", unseen: "Модель + разбор соседней задачи",
+    out: "JSON по схеме", tok: 66, time: 2.10, timeNote: "", judge: "Свой Qwen: 99,2 / 49,4",
+    nb: 6, nbNote: "SHA ✔, клонирует репозиторий", release: "Q4_K_M · 547 МБ",
+    note: "n-граммная спекуляция дала 42 → 66 ток/с" },
+  { team: "MaximCh74", repo: "MaximCh74/ai-tutor-hackathon", group: "A",
+    ft: "LoRA r64, 3 эпохи", data: "3246 записей на 104 темы, 149 карточек тем, глоссарий", unseen: "Карточки тем, детектора нет",
+    out: "Строки, JSON собирает код", tok: null, time: 3.28, timeNote: "", judge: "Свой DeepSeek: 99,7 / 54",
+    nb: 5.5, nbNote: "SHA ✔, коммит закреплён", release: "Q4_K_M · 459 МБ",
+    note: "Windows-демо; --cache-ram 0, автоперезапуск сервера" },
+  { team: "bigmac0056", repo: "bigmac0056/ai-hackathon-macwin", group: "A",
+    ft: "LoRA r16", data: "1296 записей на 81 тему + база поиска на 289 тем", unseen: "Поиск похожей задачи в базе",
+    out: "JSON по схеме", tok: 20, time: 1.78, timeNote: "на x86 6,1–6,4 с", judge: "—",
+    nb: 5.5, nbNote: "SHA ✔", release: "Q4_0 · 501 МБ",
+    note: "Казахский вычитан учителем; память проверена на 616 запросах" },
+  { team: "Thenextcreatoroffire", repo: "Thenextcreatoroffire/ai-hackathon-example", group: "A",
+    ft: "LoRA r32 (модель релиза — только train.csv)", data: "Индекс поиска на 68 тем", unseen: "Поиск эталона / модель",
+    out: "Готовый эталон (91/100) или JSON", tok: null, time: 2.07, timeNote: "p95 24,77 с", judge: "—",
+    nb: 4.5, nbNote: "SHA ✔ для версии v3; Run All на HEAD даёт другую модель", release: "q6_k · 617 МБ",
+    note: "Большинство ответов на знакомых темах — поиск эталона" },
+  // B — сильные
+  { team: "RakamakadoN", repo: "RakamakadoN/ai-hackathon-example", group: "B",
+    ft: "LoRA r16, 1 эпоха", data: "45 решателей тем и функции типовых ошибок", unseen: "Слабо",
+    out: "Разбор из эталонов train (98/100)", tok: null, time: 9.58, timeNote: "на 2 CPU", judge: "—",
+    nb: 6, nbNote: "SHA ✔, публичный прогон повторил релиз бит в бит", release: "Q8_0 · 774 МБ", note: "" },
+  { team: "Ertis Devs", repo: "speedmeowcat-debug/ai-hackathon-example", group: "B",
+    ft: "LoRA r32, все слои", data: "588 своих эталонов для случаев «ученик прав»", unseen: "Модель",
+    out: "JSON по схеме", tok: 43, time: 1.25, timeNote: "Mac", judge: "Свой ≈87",
+    nb: 6, nbNote: "SHA ✔", release: "Q8_0 · 774 МБ", note: "" },
+  { team: "map-filter", repo: "map-filter/ai-hackathon-example", group: "B",
+    ft: "LoRA r64, 3 эпохи", data: "600 записей на 24 темы + 777 переписанных эталонов", unseen: "Модель",
+    out: "JSON по схеме", tok: 27, time: 5.96, timeNote: "", judge: "Свой Claude: 88,4",
+    nb: 6, nbNote: "SHA ✔", release: "Q4_K_M · 547 МБ", note: "" },
+  { team: "Қадам (imanc1k)", repo: "imanc1k/ai-hackathon-example", group: "B",
+    ft: "LoRA r16, все слои", data: "—", unseen: "Модель",
+    out: "JSON по схеме", tok: 37.4, time: 3.37, timeNote: "", judge: "—",
+    nb: 5.5, nbNote: "SHA ✔; клонирует репозиторий организаторов", release: "Q8_0 · 833 МБ", note: "Большое веб-приложение" },
+  { team: "angelraised", repo: "angelraised/ai-hackathon-example", group: "B",
+    ft: "LoRA r16, 1 эпоха", data: "Ручные шаблоны на 56 тем", unseen: "Общие шаблоны",
+    out: "Готовые шаблоны", tok: null, time: 0.00, timeNote: "все ответы из шаблонов", judge: "—",
+    nb: 6, nbNote: "SHA ✔", release: "Q4_K_M · 510 МБ", note: "Модель в ответах на check почти не участвует" },
+  { team: "AXIOM", repo: "Zhan-Plov-Lagman/ai-hackathon-example", group: "B",
+    ft: "LoRA r32, 2 эпохи", data: "600 записей на 15 тем + численный анализ ошибки", unseen: "Модель",
+    out: "JSON", tok: 45, time: 3.11, timeNote: "16 CPU", judge: "—",
+    nb: 5.5, nbNote: "SHA ✔ (файл переименован)", release: "Q4_K_M · 510 МБ", note: "" },
+  { team: "sayanjihoo", repo: "sayanjihoo/ai-hackathon-example", group: "B",
+    ft: "LoRA r8 (q/v)", data: "39 двуязычных концептов", unseen: "Концепт + модель",
+    out: "Концепт + диагноз модели", tok: null, time: 2.77, timeNote: "p95 7,95 с", judge: "—",
+    nb: 5, nbNote: "SHA ✔; клонирует репозиторий организаторов", release: "Q8_0 · 812 МБ", note: "" },
+  // C — рабочие решения
+  { team: "Caliginous", repo: "GredesCerber/ai-hackathon-example", group: "C",
+    ft: "LoRA r16, 0,5 эпохи", data: "—", unseen: "Модель",
+    out: "JSON по схеме", tok: 30, time: 4.40, timeNote: "", judge: "Свой Sonnet: ≈30 / ≈20",
+    nb: 5.5, nbNote: "SHA ✔, коммит закреплён", release: "Q8_0 · 812 МБ", note: "" },
+  { team: "TamerlanVamos", repo: "TamerlanVamos/ai-hackathon-example", group: "C",
+    ft: "LoRA r16", data: "588 записей на 49 тем", unseen: "Модель",
+    out: "JSON", tok: 33.5, time: 4.27, timeNote: "", judge: "—",
+    nb: 5.5, nbNote: "Связь с релизом без SHA (размер и ответ совпадают)", release: "Q4_K_M · 510 МБ", note: "Демо «Ұстаз»" },
+  { team: "alihanalibekulyoffc-afk", repo: "alihanalibekulyoffc-afk/ai-tutor-hackathon", group: "C",
+    ft: "LoRA r16, 2 эпохи", data: "—", unseen: "Модель",
+    out: "JSON по схеме", tok: null, time: 5.46, timeNote: "", judge: "—",
+    nb: 5.5, nbNote: "SHA ✔; клонирует репозиторий организаторов", release: "Q4_K_M · 535 МБ", note: "" },
+  { team: "amav1to", repo: "amav1to/ai-hackathon-example", group: "C",
+    ft: "LoRA r16", data: "—", unseen: "Модель",
+    out: "JSON + 2 примера", tok: null, time: 4.37, timeNote: "20 CPU", judge: "—",
+    nb: 5.5, nbNote: "SHA в логе нет", release: "Q8_0 · 812 МБ", note: "" },
+  { team: "serikkalidan-stack", repo: "serikkalidan-stack/ai-hackathon-example", group: "C",
+    ft: "LoRA r8", data: "—", unseen: "Модель",
+    out: "JSON по схеме + примеры", tok: null, time: 4.97, timeNote: "", judge: "—",
+    nb: 5.5, nbNote: "Ноутбук есть, но ссылки в README нет", release: "Q8_0 · 774 МБ", note: "" },
+  // D — неполная сдача
+  { team: "JDH-tech", repo: "JDH-tech/Ai-Education-hackaton", group: "D",
+    ft: "LoRA r16, 3 эпохи", data: "—", unseen: "—", out: "JSON по схеме", tok: null, time: 3.58, timeNote: "", judge: "—",
+    nb: 3, nbNote: "Ноутбук завершён", release: "Релиза нет", note: "" },
+  { team: "Alikeevich", repo: "Alikeevich/ai-hackathon-example", group: "D",
+    ft: "LoRA r32 (прогоны не завершились)", data: "—", unseen: "—", out: "JSON по схеме", tok: null, time: 1.64, timeNote: "", judge: "—",
+    nb: 1.5, nbNote: "Ни один прогон Kaggle не завершился", release: "Релиз без файлов", note: "" },
+  { team: "kz-rmz", repo: "kz-rmz/ai-hackathon-example", group: "D",
+    ft: "Подготовлено, не опубликовано", data: "—", unseen: "Разбор похожей задачи", out: "JSON по схеме", tok: null, time: 7.1, timeNote: "базовая модель", judge: "—",
+    nb: 0, nbNote: "Ноутбук не найден", release: "Релиза нет", note: "" },
+  { team: "Nilmkey", repo: "Nilmkey/ai-hackathon-example", group: "D",
+    ft: "Запланировано", data: "894 записи на 60 тем", unseen: "Поиск", out: "JSON по схеме", tok: null, time: null, timeNote: "", judge: "—",
+    nb: 0, nbNote: "Ноутбук не найден", release: "Релиза нет", note: "" },
+  { team: "iwbhappy", repo: "iwbhappy/aihack09122026", group: "D",
+    ft: "LoRA r16 (пробная)", data: "2112 записей на 89 тем", unseen: "Модель", out: "JSON по схеме", tok: null, time: 2.06, timeNote: "пробная, Mac", judge: "—",
+    nb: 0, nbNote: "Ноутбук не найден", release: "Релиза нет", note: "" },
+  { team: "ketyijh123-coder", repo: "ketyijh123-coder/ai-hackathon-absolit-raf-singularity", group: "D",
+    ft: "LoRA r8/16", data: "—", unseen: "—", out: "JSON", tok: null, time: null, timeNote: "", judge: "—",
+    nb: 0.5, nbNote: "Публичного ноутбука нет", release: "Q5_K_M · 580 МБ", note: "Отчёт бенча снят без модели" },
+  // Решения вне форков (отдельные репозитории)
+  { team: "stAntti", repo: "stAntti/ai-hackathon-example", group: "A", src: "repo",
+    ft: "LoRA r32, 1,5 эпохи", data: "≈3,1 тыс. синтетики на ≈780 новых тем", unseen: "Модель + ближайший разбор (TF-IDF)",
+    out: "Строки, JSON собирает код", tok: null, time: 4.46, timeNote: "p95 6,10 с (GitHub runner)", judge: "—",
+    nb: 2, nbNote: "Kaggle — Quick Save без обучения в логе", release: "v1.1 · Q4_K_M · 522 МБ", note: "Самый широкий охват тем" },
+  { team: "F1GuRt", repo: "F1GuRt/ai-tutor-qwen", group: "A", src: "repo",
+    ft: "LoRA r64, 3 эпохи", data: "442 задачи на 50 тем от Qwen3.5-35B", unseen: "Детектор новизны → план по предмету",
+    out: "JSON по схеме", tok: null, time: 5.34, timeNote: "p95 7,36 с (2 физ. ядра)", judge: "Свой ≈87,8",
+    nb: 5.5, nbNote: "SHA ✔, клонирует HEAD без закрепления", release: "v1.0 · Q4_K_M · 447 МБ", note: "n-граммная спекуляция, эмбеддинги q4_K" },
+  { team: "End Chain", repo: "TimurK07/ai-hackathon-tutor", group: "A", src: "repo",
+    ft: "LoRA r64, 3 эпохи", data: "2016 записей синтетики на 144 темы", unseen: "Модель",
+    out: "JSON по грамматике", tok: null, time: 2.96, timeNote: "p95 3,92 с (4 CPU)", judge: "—",
+    nb: 6, nbNote: "SHA ✔, два ноутбука", release: "v1.1 · imatrix · словарь 82k · 349 МБ", note: "12 программных проверок, --cache-ram 0" },
+  { team: "adikaliev", repo: "adikaliev/hackaton-2026-ToU-AI-Tutor", group: "A", src: "repo",
+    ft: "LoRA r16, 3 эпохи", data: "1536 записей синтетики на 96 тем", unseen: "Детектор новизны → шаблон",
+    out: "Строки, JSON собирает код", tok: 43, time: 2.97, timeNote: "p95 4,08 с", judge: "Свой: 13,9–30,2 на новых",
+    nb: 5, nbNote: "Размер совпал, SHA в логе нет", release: "v1 · Q6_K · словарь 48k · 453 МБ", note: "" },
+  { team: "danishberg", repo: "danishberg/ai-tutor-qwen", group: "A", src: "repo",
+    ft: "LoRA r32, 3 эпохи (локально)", data: "706 записей на 32 темы + база RAG на 104 темы", unseen: "Поиск похожего разбора (RAG)",
+    out: "Строки под грамматику → JSON", tok: 52, time: 2.13, timeNote: "p95 3,42 с (CI)", judge: "—",
+    nb: 3.5, nbNote: "Ноутбук строит модель с другим SHA", release: "v1.0 · Q5_K_M + imatrix · 568 МБ", note: "Копия решения сдана также из developerleaks/ai-tutor-qwen" },
+  { team: "temirrllan", repo: "temirrllan/ai-tutor", group: "A", src: "repo",
+    ft: "Полный SFT, 3 эпохи (H100)", data: "≈8,6 тыс. записей на 747 тем от Qwen3.5-27B", unseen: "Модель",
+    out: "JSON", tok: null, time: 2.18, timeNote: "p95 3,13 с (arm64)", judge: "Свой: 87,9 / 56,0 на новых",
+    nb: 2, nbNote: "До дедлайна в Kaggle нет ни одного GGUF", release: "v6 · q5_k_m · 554 МБ", note: "Голосовое демо" },
+  { team: "Undenur", repo: "Undenur/airgap-tutor-gulliver", group: "B", src: "repo",
+    ft: "Нет, базовая модель", data: "train как база поиска", unseen: "Модель пишет только диагноз",
+    out: "Фразы эталонов (≈80 %) / модель", tok: null, time: 0.18, timeNote: "медиана 0,04 с", judge: "—",
+    nb: 1, nbNote: "Ноутбук только скачивает модель", release: "Q5_K_M · 590 МБ", note: "Мгновенные ответы без модели — риск для нормировки скорости" },
+  { team: "Alpine Tutor", repo: "arrmanelo/hackathon", group: "B", src: "repo",
+    ft: "LoRA r16, 1 эпоха", data: "192 записи + ≈20 модулей правил", unseen: "Правила / модель",
+    out: "Правила, затем JSON по схеме", tok: null, time: 0.03, timeNote: "на check отвечают правила", judge: "—",
+    nb: 3.5, nbNote: "SHA ноутбука ≠ релиз", release: "v1 · Q4_K_M · 510 МБ", note: "" },
+  { team: "nurjigit1308-svg", repo: "nurjigit1308-svg/ai-hackathon-tutor", group: "B", src: "repo",
+    ft: "LoRA r32, 2 эпохи", data: "1260 записей на 44 темы", unseen: "Модель / общий шаблон",
+    out: "JSON", tok: 37.4, time: 4.04, timeNote: "p95 6,48 с (CI)", judge: "—",
+    nb: 3.5, nbNote: "SHA ноутбука ≠ релиз", release: "v1.0 · Q4_K_M · 535 МБ", note: "" },
+  { team: "Жол (IDLE-404)", repo: "IDLE-404/tutor", group: "B", src: "repo",
+    ft: "LoRA r16, 2 эпохи (Colab)", data: "1400 записей на 40 тем", unseen: "Модель",
+    out: "JSON по схеме", tok: null, time: 3.12, timeNote: "p95 4,32 с (CI)", judge: "Свой: 1/34 верных диагнозов на новых",
+    nb: 2.5, nbNote: "Kaggle в работе после дедлайна", release: "v2 · Q6_K + imatrix · 659 МБ", note: "" },
+  { team: "stanislavtvs", repo: "stanislavtvs/AI-Tutor", group: "B", src: "repo",
+    ft: "LoRA r64, 3 эпохи", data: "704 записи на 16 тем", unseen: "Модель",
+    out: "JSON по схеме", tok: null, time: 4.07, timeNote: "p95 5,36 с", judge: "Свой ≈31 на отложенных",
+    nb: 5.5, nbNote: "SHA ✔", release: "v1.0 · Q6_K · 601 МБ", note: "Сильная проверка эквивалентности ответов" },
+  { team: "ixerazone", repo: "kazera18/Hackaton0912", group: "B", src: "repo",
+    ft: "LoRA r32, 1 эпоха", data: "—", unseen: "Модель",
+    out: "JSON по схеме", tok: null, time: 4.66, timeNote: "p95 8,48 с", judge: "—",
+    nb: 5, nbNote: "SHA подтверждён косвенно", release: "v1 · Q4_K_M · 522 МБ", note: "" },
+  { team: "ughhfu40-collab", repo: "ughhfu40-collab/hacsdafsf", group: "B", src: "repo",
+    ft: "LoRA r16, 1 эпоха", data: "465 записей на 22 темы + база RAG на 48 тем", unseen: "MBR из 3 вариантов",
+    out: "JSON по схеме", tok: null, time: 3.14, timeNote: "p95 4,53 с (Mac)", judge: "—",
+    nb: 5.5, nbNote: "SHA ✔", release: "v1.0 · Q5_K_M · 581 МБ", note: "" },
+  { team: "Kaz-GO", repo: "olaitbaev/Kaz-GO", group: "B", src: "repo",
+    ft: "Полный SFT, 2 эпохи", data: "5000 записей в 12 узких семействах", unseen: "Модель",
+    out: "JSON", tok: null, time: 3.89, timeNote: "p95 5,25 с", judge: "—",
+    nb: 2, nbNote: "Публичная версия в Kaggle не исполнялась", release: "v2.0.0 · Q8_0 + imatrix · 774 МБ", note: "" },
+  { team: "abeako", repo: "abeako/LLM-Adam", group: "C", src: "repo",
+    ft: "LoRA r16, 1 эпоха", data: "1096 записей на 26 тем", unseen: "Модель",
+    out: "JSON по схеме", tok: null, time: null, timeNote: "метрики не опубликованы", judge: "—",
+    nb: 2, nbNote: "Kaggle не воспроизводит релиз", release: "v1 · Q4_K_M · 535 МБ", note: "" },
+  { team: "ruvezove", repo: "ruvezove/qwen3.5-0.8b", group: "C", src: "repo",
+    ft: "LoRA r16, 2 стадии", data: "Аугментации train", unseen: "Модель",
+    out: "JSON по схеме", tok: null, time: 5.73, timeNote: "Kaggle CPU", judge: "—",
+    nb: 5.5, nbNote: "SHA ✔", release: "v1 · Q4_K_M · 535 МБ", note: "" },
+  { team: "PavlodarLearnAI", repo: "DaniellaDance/PavlodarLearnAI", group: "C", src: "repo",
+    ft: "LoRA r8, 3 эпохи", data: "—", unseen: "Модель",
+    out: "JSON", tok: null, time: 4.17, timeNote: "JSON 99 %, язык 99 %", judge: "—",
+    nb: 1, nbNote: "Ноутбук закрыт (403)", release: "v1.00 · Q8_0 · 774 МБ", note: "" },
+  { team: "UNITS", repo: "amanzolovalimhan-pixel/UNITS", group: "C", src: "repo",
+    ft: "LoRA r16, 2 эпохи", data: "—", unseen: "Модель",
+    out: "JSON по схеме", tok: null, time: 5.98, timeNote: "12 CPU", judge: "—",
+    nb: 3, nbNote: "Ноутбук делает Q8_0, в релизе Q4", release: "v1.0 · Q4_K_M · 510 МБ", note: "" },
+  { team: "aramroki", repo: "aramroki/hackathon-ai-amir-artyom", group: "C", src: "repo",
+    ft: "LoRA r16, 2 эпохи", data: "—", unseen: "Модель",
+    out: "JSON + 2 примера", tok: null, time: 0.70, timeNote: "через Ollama, не в Docker", judge: "—",
+    nb: 5.5, nbNote: "SHA ✔", release: "v1.0.0 · q8_0 · 812 МБ", note: "" },
+  { team: "TRIS-Tutor", repo: "Inna-TRIS/TRIS-Tutor", group: "D", src: "repo",
+    ft: "LoRA r16, 3 стадии (локально)", data: "3200 записей на 40 простых тем", unseen: "Модель",
+    out: "JSON", tok: null, time: 4.15, timeNote: "", judge: "—",
+    nb: 0.5, nbNote: "Kaggle не запускался", release: "submission-v3 · Q8_0 · 774 МБ", note: "" },
+  { team: "mjay222", repo: "mjay222/winner-hackatonai", group: "D", src: "repo",
+    ft: "LoRA r16, адаптер отдельным файлом", data: "—", unseen: "Модель",
+    out: "JSON по схеме", tok: null, time: 4.77, timeNote: "Mac", judge: "—",
+    nb: 0, nbNote: "Kaggle-ноутбука нет", release: "v1 · Q4_K_M + LoRA", note: "" },
+  { team: "pavlodar-ai-tutor", repo: "ersik2008/pavlodar-ai-tutor", group: "D", src: "repo",
+    ft: "Нет: взяты веса End Chain", data: "—", unseen: "Модель",
+    out: "JSON по схеме", tok: null, time: 3.75, timeNote: "", judge: "—",
+    nb: 0, nbNote: "Ноутбук только скачивает чужую модель", release: "Чужой GGUF", note: "Авторы это признают" },
+];
+window.EMPTY = ["temirhan-blip (копия шаблона)", "kreon01", "Ganiend", "7kabyken", "Zixie17", "ersik2008"];
+window.UPDATED = "10.12.2026, 23:59 (Астана)";
+
+</script>
+<script>
+(function () {
+  var GROUPS = { A: "A · лидеры", B: "B · сильные", C: "C · рабочие решения", D: "D · неполная сдача" };
+  var ORDER = ["A", "B", "C", "D"];
+  var state = { g: "all", k: null, dir: "desc" };
+  var maxTok = Math.max.apply(null, TEAMS.map(function (t) { return t.tok || 0; }));
+  document.getElementById("updated").textContent = UPDATED;
+  document.getElementById("empty").textContent = EMPTY.join(", ");
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function fmt(n, d) { return n == null ? "—" : n.toLocaleString("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+
+  function row(t) {
+    var tok = t.tok == null ? '<span class="muted">—</span>'
+      : fmt(t.tok, t.tok % 1 ? 1 : 0) + '<div class="bar" aria-hidden="true"><span style="width:' + Math.round(100 * t.tok / maxTok) + '%"></span></div>';
+    var extra = [t.judge && t.judge !== "—" ? "Свой судья: " + t.judge.replace(/^Свой(и)?\s*/i, "") : "", t.note].filter(Boolean);
+    return '<tr class="' + (t.own ? "own" : "") + '">' +
+      '<td class="team"><span class="badge g-' + t.group + '">' + t.group + '</span> <a href="https://github.com/' + esc(t.repo) + '" target="_blank" rel="noopener">' + esc(t.team) + '</a>' +
+        (t.own ? ' <span class="muted">· автор страницы</span>' : '') + (t.src === 'repo' ? ' <span class="muted">· не форк</span>' : '') +
+        '<div class="repo">' + esc(t.repo) + '</div>' +
+        (extra.length ? '<details><summary>подробнее</summary><div class="muted">' + extra.map(esc).join("<br>") + '</div></details>' : '') + '</td>' +
+      '<td>' + esc(t.ft) + '</td><td>' + esc(t.data) + '</td><td>' + esc(t.unseen) + '</td><td>' + esc(t.out) + '</td>' +
+      '<td class="num">' + tok + '</td>' +
+      '<td class="num">' + fmt(t.time, 2) + (t.timeNote ? '<div class="muted">' + esc(t.timeNote) + '</div>' : '') + '</td>' +
+      '<td class="num">' + fmt(t.nb, t.nb % 1 ? 1 : 0) + '<div class="muted" style="white-space:normal;min-width:150px">' + esc(t.nbNote) + '</div></td>' +
+      '<td>' + esc(t.release) + '</td></tr>';
+  }
+
+  function render() {
+    var list = TEAMS.filter(function (t) { return state.g === "all" || t.group === state.g; });
+    var html = "";
+    if (state.k) {
+      var k = state.k, dir = state.dir === "asc" ? 1 : -1;
+      list = list.slice().sort(function (a, b) {
+        var x = a[k], y = b[k];
+        if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
+        return (typeof x === "string" ? x.localeCompare(y, "ru") : x - y) * dir;
+      });
+      html = list.map(row).join("");
+    } else {
+      ORDER.forEach(function (g) {
+        var part = list.filter(function (t) { return t.group === g; });
+        if (!part.length) return;
+        html += '<tr class="group"><td colspan="9">' + GROUPS[g] + ' · ' + part.length + '</td></tr>' + part.map(row).join("");
+      });
+    }
+    document.getElementById("rows").innerHTML = html;
+    document.getElementById("count").textContent = "Решений: " + list.length;
+  }
+
+  document.querySelectorAll(".chip").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.g = b.dataset.g;
+      document.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c === b)); });
+      render();
+    });
+  });
+  document.querySelectorAll("th button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = b.dataset.k;
+      if (state.k === k) { if (state.dir === "desc") state.dir = "asc"; else { state.k = null; } }
+      else { state.k = k; state.dir = k === "time" || k === "team" ? "asc" : "desc"; }
+      document.querySelectorAll("th button").forEach(function (o) { o.removeAttribute("data-dir"); });
+      if (state.k) b.setAttribute("data-dir", state.dir);
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
